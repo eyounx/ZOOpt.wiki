@@ -7,6 +7,6 @@ As from the name, ZOOpt is an optimization toolbox. It can deal with complex opt
 This documentation intends to explain what ZOOpt is can how to use it.
 
 Table of Content
-* * What is zeroth-order optimization?
-* * Tutorial of ZOOpt
-* * Reference
+* What is zeroth-order optimization?
+* Tutorial of ZOOpt
+* Reference
