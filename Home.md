@@ -1,4 +1,4 @@
-# Welcome to the ZOOpt
+# Welcome to ZOOpt
 
 ZOOpt is a python package for zeroth-order optimization, which is also called as derivative-free optimization and black-box optimization. It also covers fields named evolutionary algorithms, metaheuristic algorithms, and direct search.
 
