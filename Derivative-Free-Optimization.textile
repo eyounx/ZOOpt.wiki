@@ -1,5 +1,16 @@
-Optimization is to approximate the optimal solution !http://chart.apis.google.com/chart?{\mathbf%20x}^*  of a function $f$.
+"Optimization":https://en.wikipedia.org/wiki/Mathematical_optimization is to approximate the optimal solution *x*^*  of a function _f_.
 
-I assume that readers are aware of gradient-based optimization: to find a minimum valued solution of a function, follows the negative gradient direction. To do this, the function has several restrictions. It needs to be (almost) differentiable in order to calculate the gradient. To guarantee that the the minimum point of the function can be found, the function needs to be (closely) convex. 
+I assume that readers are aware of "gradient":https://en.wikipedia.org/wiki/Gradient based optimization: to find a minimum valued solution of a function, follows the negative gradient direction, such as the "gradient descent":https://en.wikipedia.org/wiki/Gradient_descent method. To apply gradient-based optimization, the function has several restrictions. It needs to be (almost) differentiable in order to calculate the gradient. To guarantee that the the minimum point of the function can be found, the function needs to be (closely) convex. 
 
-But let's rethink about why gradients can be followed to do the optimization. For a convex function, the negative gradient direction points to the global optimum. In other words, the gradient at a point can tell where better solutions are.
+But let's rethink about why gradients can be followed to do the optimization. For a convex function, the negative gradient direction points to the global optimum. In other words, the gradient at a solution can tell where better solutions are.
+
+Derivative-free optimization does not rely on the gradient. Note that the only principle for optimization is that, again, collecting the information about where better solutions are. Derivative-free optimization methods use sampling to understand the landscape of the function, and find regions that contain better solutions.
+
+A typical structure of a derivative-free optimization method is that
+1. starting from the model _D_ that is the uniform distribution over the search space
+2. samples a set of solutions { _x_ ~1~, _x_ ~2~ ,..., _x_ ~m~ } from _D_
+3. for each solution _x_ ~i~, evaluate its function value _f_ ( _x_ ~i~ )
+4. record in the history set _H_ the solutions with their function values
+5. learn from _H_ a new model _D_
+6. repeat from step 2 until the stop criterion is met
+7. return the best solution in _H_
