@@ -1,4 +1,4 @@
-"Optimization":https://en.wikipedia.org/wiki/Mathematical_optimization is to approximate the optimal solution *x*^*  of a function _f_.
+"Optimization":https://en.wikipedia.org/wiki/Mathematical_optimization is to approximate the optimal solution *x* *  of a function _f_.
 
 I assume that readers are aware of "gradient":https://en.wikipedia.org/wiki/Gradient based optimization: to find a minimum valued solution of a function, follows the negative gradient direction, such as the "gradient descent":https://en.wikipedia.org/wiki/Gradient_descent method. To apply gradient-based optimization, the function has several restrictions. It needs to be (almost) differentiable in order to calculate the gradient. To guarantee that the the minimum point of the function can be found, the function needs to be (closely) "convex":https://en.wikipedia.org/wiki/Convex_function . 
 
@@ -8,7 +8,7 @@ Derivative-free optimization does not rely on the gradient. Note that the only p
 
 A typical structure of a derivative-free optimization method is outlined as follows:
 
-bc. 1. starting from the model _D_ which is the uniform distribution over the search space
+1. starting from the model _D_ which is the uniform distribution over the search space
 2. samples a set of solutions { _x_ ~1~, _x_ ~2~ ,..., _x_ ~m~ } from _D_
 3. for each solution _x_ ~i~, evaluate its function value _f_ ( _x_ ~i~ )
 4. record in the history set _H_ the solutions with their function values
