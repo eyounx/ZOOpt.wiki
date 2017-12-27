@@ -4,8 +4,6 @@ Zeroth-order optimization (a.k.a. derivative-free optimization/black-box optimiz
 
 ## Required packages
 
-------
-
 This package requires the following packages:
 
 - Python version 2.7 or 3.5
@@ -25,8 +23,6 @@ $ pip install numpy matplotlib
 ```
 
 ## Getting and installing ZOOpt
-
-------
 
 The easiest way to get ZOOpt is to type `pip install zoopt` in you terminal/command line.
 
