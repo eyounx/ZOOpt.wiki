@@ -1,7 +1,3 @@
-# Tutorial for ZOOpt
-
-
-
 [Quick Start]()
 
 [How to Optimize a Discrete Function]()
