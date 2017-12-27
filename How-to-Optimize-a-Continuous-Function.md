@@ -74,8 +74,8 @@ def minimize_ackley_continuous():
         history.append(objective.get_history_bestsofar())
     average_regret = reduce(lambda x, y: np.array(x) + np.array(y), history) / repeat  # get average regret
     plt.plot(average_regret)
-    plt.show()
-    # plt.savefig("img/ackley_continuous_figure.png")  # uncomment this line and comment last line to save figures
+    # plt.show()
+    plt.savefig("img/ackley_continuous_figure.png")  # uncomment this line and comment last line to save figures
     result_analysis(result, 5)
     t2 = time.clock()
     print('time cost: %f' % (t2 - t1))
