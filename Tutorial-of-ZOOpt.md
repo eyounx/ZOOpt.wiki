@@ -10,4 +10,4 @@
 
 [How to Optimize a High-dimensional Function with Sequential Random Embeddings]()
 
-[RL Task: How to Execute the Direct Policy Search on the OpenAI Gym]()
+[Reinforcement Learning Task: How to Execute the Direct Policy Search on the OpenAI Gym]()
