@@ -8,5 +8,5 @@ This documentation intends to explain what ZOOpt can do and how to use it.
 
 Table of Content
 * [What is zeroth-order/derivative-free optimization](https://github.com/eyounx/ZOOpt/wiki/Zeroth-Order-Optimization)
-* [Tutorial of ZOOpt](https://github.com/eyounx/ZOOpt/wiki/Tutorial)
+* [Tutorial of ZOOpt](https://github.com/eyounx/ZOOpt/wiki/Tutorial-for-ZOOpt)
 * [ZOOpt reference](https://github.com/eyounx/ZOOpt/wiki/Reference)
