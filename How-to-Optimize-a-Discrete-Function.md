@@ -140,4 +140,4 @@ For a few seconds, the optimization is done.  We will get regret curve as follow
 
 <table border=0><tr><td width="400px"><img src="https://github.com/eyounx/ZOOpt/blob/dev/img/setcover_discrete_figure.png?raw=true" alt="Expeirment results"/></td></tr></table>
 
-More concrete examples are available in the `example/simple_functions/continuous_opt.py` file.
+More concrete examples are available in the `example/simple_functions/discrete_opt.py` file.
