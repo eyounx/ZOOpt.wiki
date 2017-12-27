@@ -1,6 +1,6 @@
 [Quick Start](https://github.com/eyounx/ZOOpt/wiki/Quick-Start)
 
-[How to Optimize a Discrete Function]()
+[How to Optimize a Discrete Function](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-Discrete-Function)
 
 [How to Optimize a Continuous Function]()
 
