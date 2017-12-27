@@ -4,7 +4,7 @@
 
 [How to Optimize a Continuous Function](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-Continuous-Function)
 
-[How to Optimize a Function with the Mixed (Continuous and Discrete) Search Space]()
+[How to Optimize a Function with the Mixed (Continuous and Discrete) Search Space](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-Function-with-the-Mixed-(Continuous-and-Discrete)-Search-Space)
 
 [How to Optimize a Function under Noise]()
 
