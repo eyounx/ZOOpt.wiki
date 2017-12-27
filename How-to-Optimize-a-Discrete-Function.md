@@ -1,6 +1,8 @@
 We define the SetCover  function in fx.py for minimization.
 
 ```python
+from zoopt.dimension import Dimension
+
 class SetCover:
     __weight = None
     __subset = None
