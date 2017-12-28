@@ -91,7 +91,7 @@ Then, use ZOOpt to optimize this function.
 import matplotlib.pyplot as plt
 import time
 import numpy as np
-from fx import sphere, ackley
+from fx import ackley
 from zoopt import Dimension, Objective, Parameter, Opt, Solution
 from zoopt.utils.zoo_global import gl
 from quick_start import result_analysis
