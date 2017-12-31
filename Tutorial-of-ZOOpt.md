@@ -8,6 +8,6 @@
 
 [How to Optimize a Function under Noise](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-Function-under-Noise)
 
-[How to Optimize a High-dimensional Function with Sequential Random Embeddings]()
+[How to Optimize a High-dimensional Function with Sequential Random Embeddings](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-High-dimensional-Function-with-Sequential-Random-Embeddings)
 
 [Reinforcement Learning Task: How to Execute the Direct Policy Search on the OpenAI Gym]()
