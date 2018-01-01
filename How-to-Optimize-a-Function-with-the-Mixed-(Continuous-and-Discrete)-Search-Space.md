@@ -1,61 +1,87 @@
-Derivative-free optimization methods are suitable for sophisticated optimization problems, while are hard to scale to high dimensionality (e.g., larger than 1,000). 
+# How to Optimize a Function with the Mixed (Continuous and Discrete) Search Space
 
-ZOOpt contains a high-dimensionality handling algorithm called sequential random embedding (SRE). SRE runs the optimization algorithms in the low-dimensional space, where the function values of solutions are evaluated via the embedding into the original high-dimensional space sequentially. SRE is effective for the function class that all dimensions may affect the function value but many of them only have a small bounded effect, and can scale both RACOS and SRACOS (main optimization	algorithm in ZOOpt) to 100,000-dimensional problems. 
+In some cases, search space of the problem consists of both continuous subspace and discrete subspace. ZOOpt can solve this kind of problem easily.
 
-In this page, we will show how to use ZOOpt to optimize a high dimensional function.
-
-We define a variant of  Sphere function in fx.py for minimization.
+We define the Sphere function in fx.py for minimization.
 
 ```python
-def sphere_sre(solution):
-    """
-    Variant of the sphere function. Dimensions except the first 10 ones have limited impact on the function value.
-    """
-    a = 0
-    bias = 0.2
+def sphere_mixed(solution):
+    """Sphere function for mixed optimization"""
     x = solution.get_x()
-    x1 = x[:10]
-    x2 = x[10:]
-    value1 = sum([(i-bias)*(i-bias) for i in x1])
-    value2 = 1/len(x) * sum([(i-bias)*(i-bias) for i in x2])
-    return value1 + value2
+    value = sum([i*i for i in x])
+    return value
 ```
 
-Then, define corresponding *objective* and *parameter*.
+Then, define corresponding *objective* and *parameter*. 
+
+```python
+dim_size = 100
+dim_regs = []
+dim_tys = []
+# In this example, the search space is discrete if this dimension index is odd, Otherwise, the search space is continuous.
+for i in range(dim_size):
+    if i % 2 == 0:
+        dim_regs.append([0, 1])
+        dim_tys.append(True)
+    else:
+        dim_regs.append([0, 100])
+        dim_tys.append(False)
+dim = Dimension(dim_size, dim_regs, dim_tys)
+objective = Objective(sphere_mixed, dim)  # form up the objective function
+```
+
+```python
+budget = 100 * dim_size  # number of calls to the objective function
+parameter = Parameter(budget=budget)
+```
 
 Finally, use ZOOpt to optimize.
 
 ```python
-from fx import sphere_sre
+solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)
+```
+
+The whole process lists below.
+
+```python
+from fx import sphere_mixed
 from zoopt import Dimension, Objective, Parameter, ExpOpt
 
 
-def sphere_continuous_sre():
+# mixed optimization
+def minimize_sphere_mixed():
     """
-    Example of minimizing high-dimensional sphere function with sequential random embedding.
+    Mixed optimization example of minimizing sphere function, which has mixed search search space.
 
-    :return: unused return
+    :return: no return
     """
 
-    dim_size = 10000  # dimensions
-    dim_regs = [[-1, 1]] * dim_size  # dimension range
-    dim_tys = [True] * dim_size  # dimension type : real
-    dim = Dimension(dim_size, dim_regs, dim_tys)  # form up the dimension object
-    objective = Objective(sphere_sre, dim, sre=True)  # form up the objective function
-
-    # setup algorithm parameters
-    budget = 2000  # number of calls to the objective function
-    parameter = Parameter(budget=budget, num_sre=5, low_dimension=Dimension(10, [[-1, 1]] * 10, [True] * 10),
-                          withdraw_alpha=Dimension(1, [[-1, 1]], [True]))
+    # setup optimization problem
+    dim_size = 100
+    dim_regs = []
+    dim_tys = []
+    # In this example, the search space is discrete if this dimension index is odd, Otherwise, the search space
+    # is continuous.
+    for i in range(dim_size):
+        if i % 2 == 0:
+            dim_regs.append([0, 1])
+            dim_tys.append(True)
+        else:
+            dim_regs.append([0, 100])
+            dim_tys.append(False)
+    dim = Dimension(dim_size, dim_regs, dim_tys)
+    objective = Objective(sphere_mixed, dim)  # form up the objective function
+    budget = 100 * dim_size  # number of calls to the objective function
+    parameter = Parameter(budget=budget)
 
     solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)
 
-if __name__ == "__main__":
-    sphere_continuous_sre()
+if __name__ == '__main__':
+    minimize_sphere_mixed()
 ```
 
 For a few seconds, the optimization is done.  Visualized optimization progress looks like
 
-<table border=0><tr><td width="400px"><img src="https://github.com/eyounx/ZOOpt/blob/dev/img/sphere_continuous_sre.png?raw=true" alt="Expeirment results"/></td></tr></table>
+<table border=0><tr><td width="400px"><img src="https://github.com/eyounx/ZOOpt/blob/dev/img/sphere_mixed_figure.png?raw=true" alt="Expeirment results"/></td></tr></table>
 
-More concrete examples are available in the `example/sequential_random_embedding/continuous_sphere_sre.py` file .
+More concrete examples are available in the `example/simple_functions/mixed_opt.py` file .
