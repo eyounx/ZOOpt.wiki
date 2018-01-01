@@ -2,7 +2,7 @@ Direct policy search often results in high-quality policies in complex reinforce
 
 This page will show how to use ZOOpt to execute direct policy search on the OpenAI Gym.
 
-To simplify the process of running direct policy search on the OpenAI Gym, we provide necessary APIs in `example/direct_policy_search_for_gym/gym_task.py` file.
+To simplify this procedure, we provide necessary APIs in `example/direct_policy_search_for_gym/gym_task.py` file.
 
 Then we provide a function for running test in `example/direct_policy_search_for_gym/example.py` file.
 
