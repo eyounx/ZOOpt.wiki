@@ -1,5 +1,9 @@
 [Quick Start](https://github.com/eyounx/ZOOpt/wiki/Quick-Start)
 
+[Generic process to use ZOOpt]()
+
+[Commonly used parameter setting in ZOOpt]()
+
 [How to Optimize a Discrete Function](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-Discrete-Function)
 
 [How to Optimize a Continuous Function](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-Continuous-Function)
