@@ -39,10 +39,11 @@ We define the Ackley function for minimization
 
 ```python
 def ackley(solution):
+    """Ackley function for continuous optimization"""
     x = solution.get_x()
     bias = 0.2
     ave_seq = sum([(i - bias) * (i - bias) for i in x]) / len(x)
-    ave_cos = sum([np.cos(2.0 * np.pi * (i - bias)) for i in x]) / len(x)
+    ave_cos = sum([np.cos(2.0*np.pi*(i-bias)) for i in x]) / len(x)
     value = -20 * np.exp(-0.2 * np.sqrt(ave_seq)) - np.exp(ave_cos) + 20.0 + np.e
     return value
 ```
@@ -54,24 +55,18 @@ Ackley function is a classical function with many local minima. In 2-dimension, 
 Then, use ZOOpt to optimize a 100-dimension Ackley function
 
 ```python
-from zoopt import Dimension, Objective, Parameter, Opt, Solution
-dim = 100 # dimension
-obj = Objective(ackley, Dimension(dim, [[-1, 1]] * dim, [True] * dim)) # setup objective
-# perform optimization
-solution = Opt.min(obj, Parameter(budget=100 * dim))
-# print result
-solution.print_solution()
+from zoopt import Dimension, Objective, Parameter, ExpOpt
+from fx import ackley
+
+
+if __name__ == '__main__':
+    dim = 100  # dimension
+    objective = Objective(ackley, Dimension(dim, [[-1, 1]] * dim, [True] * dim))  # setup objective
+    parameter = Parameter(budget=100 * dim)
+    solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)
 ```
 
-For a few seconds, the optimization is done. Then, we can visualize the optimization progress
-
-```python
-import matplotlib.pyplot as plt
-plt.plot(obj.get_history_bestsofar())
-plt.savefig('figure.png')
-```
-
-which looks like
+For a few seconds, the optimization is done. Visualized optimization progress looks like
 
 <table border=0><tr><td width="400px"><img src="https://github.com/eyounx/TMP/blob/master/ZOO/figure.png?raw=true" alt="Expeirment results"/></td></tr></table>
 
