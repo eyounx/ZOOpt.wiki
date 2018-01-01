@@ -82,7 +82,7 @@ def run_test(task_name, layers, in_budget, max_step, repeat, terminal_value=None
     solution_list = ExpOpt.min(objective, parameter, repeat=repeat, plot=True)
 ```
 
-Users can run a test in few lines.
+With the help of this function, users can run a test in few lines.
 
 ```python
 if __name__ == '__main__':
