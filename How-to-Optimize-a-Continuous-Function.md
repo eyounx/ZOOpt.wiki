@@ -17,7 +17,30 @@ def ackley(solution):
     return value
 ```
 
-Then, use ZOOpt to optimize this function.
+Then, define corresponding *objective* and *parameter*. 
+
+```python
+dim_size = 100  # dimensions
+dim_regs = [[-1, 1]] * dim_size  # dimension range
+dim_tys = [True] * dim_size  # dimension type : real
+dim = Dimension(dim_size, dim_regs, dim_tys)  # form up the dimension object
+objective = Objective(ackley, dim)  # form up the objective function
+```
+
+```python
+budget = 100 * dim_size  # number of calls to the objective function
+parameter = Parameter(budget=budget)
+```
+
+
+
+Finally, optimize this function.
+
+```python
+solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)
+```
+
+The whole process lists below.
 
 ```python
 from fx import sphere, ackley
