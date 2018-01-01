@@ -10,4 +10,4 @@
 
 [How to Optimize a High-dimensional Function with Sequential Random Embeddings](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-High-dimensional-Function-with-Sequential-Random-Embeddings)
 
-[Reinforcement Learning Task: How to Execute the Direct Policy Search on the OpenAI Gym]()
+[Reinforcement Learning Task: How to Execute the Direct Policy Search on the OpenAI Gym](https://github.com/eyounx/ZOOpt/wiki/Reinforcement-Learning-Task:-How-to-Execute-the-Direct-Policy-Search-on-the-OpenAI-Gym)
