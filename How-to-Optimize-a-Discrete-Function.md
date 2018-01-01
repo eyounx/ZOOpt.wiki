@@ -39,6 +39,7 @@ class SetCover:
         self.__subset.append([0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1])
 
     def fx(self, solution):
+        """objective function"""
         x = solution.get_x()
         allweight = 0
         countw = 0
@@ -77,7 +78,29 @@ class SetCover:
         return Dimension(dim_size, dim_regs, dim_tys)
 ```
 
-Then, use ZOOpt to optimize this function.
+Then, Define corresponding *objective* and *parameter*. 
+
+```python
+problem = SetCover()
+dim = problem.dim  # the dim is prepared by the class
+objective = Objective(problem.fx, dim)  # form up the objective function
+```
+
+```python
+# autoset=True in default. If autoset is False, you should define train_size, positive_size, negative_size on your own. 
+parameter = Parameter(budget=budget, autoset=False)
+parameter.set_train_size(6)
+parameter.set_positive_size(1)
+parameter.set_negative_size(5)
+```
+
+Finally,  optimize this function.
+
+```python
+ExpOpt.min(objective, parameter, repeat=1, plot=True)
+```
+
+The whole process lists below.
 
 ```python
 from fx import SetCover
