@@ -46,9 +46,9 @@ def sphere_continuous_sre():
     # setup algorithm parameters
     budget = 2000  # number of calls to the objective function
     parameter = Parameter(budget=budget, num_sre=5, low_dimension=Dimension(10, [[-1, 1]] * 10, [True] * 10),
-                          withdraw_alpha=Dimension(1, [[-1, 1]], [True]), intermediate_result=False,
-                          intermediate_freq=100)
-    solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True, plot_file="img/sphere_continuous_sre.png")
+                          withdraw_alpha=Dimension(1, [[-1, 1]], [True]))
+
+    solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)
 
 if __name__ == "__main__":
     sphere_continuous_sre()
