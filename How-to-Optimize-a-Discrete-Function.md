@@ -1,4 +1,4 @@
-The set cover problem is a classical question in combinatorics, computer science and complexity theory. It is one of Karp's 21 NP-complete problems shown to be NP-complete in 1972.
+The [set cover](https://en.wikipedia.org/wiki/Set_cover_problem) problem is a classical question in combinatorics, computer science and complexity theory. It is one of Karp's 21 NP-complete problems shown to be NP-complete in 1972.
 
 We define the SetCover  function in fx.py for minimization.
 
@@ -6,6 +6,10 @@ We define the SetCover  function in fx.py for minimization.
 from zoopt.dimension import Dimension
 
 class SetCover:
+    """
+    set cover problem for discrete optimization
+    this problem has some extra initialization tasks, thus we define this problem as a class
+    """
     __weight = None
     __subset = None
 
@@ -63,19 +67,29 @@ class SetCover:
 
     @property
     def dim(self):
+        """
+        Dimension of set cover problem.
+        :return: Dimension instance
+        """
         dim_size = 20
         dim_regs = [[0, 1]] * dim_size
         dim_tys = [False] * dim_size
         return Dimension(dim_size, dim_regs, dim_tys)
 ```
 
-Define result analysis function in quick_start.py.
+To analize results of the optimization, we define result analysis function in quick_start.py.
 
 ```python
 import numpy as np
 
-# get mean value and standard deviation of best 'top' results
 def result_analysis(results, top):
+    """
+    Get mean value and standard deviation of best 'top' results.
+
+    :param results: a list of results
+    :param top: the number of best results used to calculate mean value and standard deviation
+    :return: no return
+    """
     limit = top if top < len(results) else len(results)
     results.sort()
     top_k = results[0:limit]
@@ -93,49 +107,55 @@ Then, use ZOOpt to optimize this function.
 import matplotlib.pyplot as plt
 import time
 import numpy as np
-from fx import ackley
+from fx import SetCover
 from zoopt import Dimension, Objective, Parameter, Opt, Solution
 from zoopt.utils.zoo_global import gl
 from quick_start import result_analysis
 
-# example for minimizing the ackley function
-def minimize_ackley_continuous():
-    t1 = time.clock()
+
+def minimize_setcover_discrete():
+    """
+    Discrete optimization example of minimizing setcover problem.
+
+    :return: no return
+    """
     gl.set_seed(12345)  # set random seed
+    t1 = time.clock()
     repeat = 1  # repeat number of optimization
     result = []
     history = []
     for i in range(repeat):
-        # setup optimization problem
-        dim_size = 100  # dimensions
-        dim_regs = [[-1, 1]] * dim_size  # dimension range
-        dim_tys = [True] * dim_size  # dimension type : real
-        dim = Dimension(dim_size, dim_regs, dim_tys)  # form up the dimension object
-        objective = Objective(ackley, dim)  # form up the objective function
-        budget = 100 * dim_size  # number of calls to the objective function
-        parameter = Parameter(budget=budget)
-        # perform the optimization
-        solution = Opt.min(objective, parameter)
+        problem = SetCover()
+        dim = problem.dim  # the dim is prepared by the class
+        objective = Objective(problem.fx, dim)  # form up the objective function
+        budget = 100 * dim.get_size()  # number of calls to the objective function
+        # if autoset is False, you should define train_size, positive_size, negative_size on your own
+        parameter = Parameter(budget=budget, autoset=False)
+        parameter.set_train_size(6)
+        parameter.set_positive_size(1)
+        parameter.set_negative_size(5)
 
         print('solved solution is:')
+        # perform the optimization
+        solution = Opt.min(objective, parameter)
         solution.print_solution()
         # store the optimization result
         result.append(solution.get_value())
 
         # for plotting the optimization history
         if i == 0:
-            history.append([0 for k in range(budget)])  # init for reducing
+            history.append([0 for k in range(budget)])
         history.append(objective.get_history_bestsofar())
     average_regret = reduce(lambda x, y: np.array(x) + np.array(y), history) / repeat  # get average regret
     plt.plot(average_regret)
     # plt.show()
-    plt.savefig("img/ackley_continuous_figure.png")  # uncomment this line and comment last line to save figures
+    plt.savefig("img/setcover_discrete_figure.png")  # uncomment this line and comment last line to save figures
     result_analysis(result, 1)
     t2 = time.clock()
     print('time cost: %f' % (t2 - t1))
 
 if __name__ == '__main__':
-    minimize_ackley_continuous()
+    minimize_setcover_discrete()
 ```
 
 For a few seconds, the optimization is done.  We will get regret curve as follows.
