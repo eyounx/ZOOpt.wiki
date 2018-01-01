@@ -1,6 +1,6 @@
 Derivative-free optimization methods are suitable for sophisticated optimization problems, while are hard to scale to high dimensionality (e.g., larger than 1,000). 
 
-ZOOpt contains a high-dimensionality handling algorithm called sequential random embedding(SRE).  SRE runs the optimization algorithms in the low-dimensional space, where the function values of solutions are evaluated via the embedding into the original high-dimensional space sequentially. SRE is effective for the function class that all dimensions may affect the function value but many of them only have a small bounded effect, and can scale both RACOS and SRACOS (main optimization	algorithm in ZOOpt) to 100,000-dimensional problems. 
+ZOOpt contains a high-dimensionality handling algorithm called sequential random embedding (SRE). SRE runs the optimization algorithms in the low-dimensional space, where the function values of solutions are evaluated via the embedding into the original high-dimensional space sequentially. SRE is effective for the function class that all dimensions may affect the function value but many of them only have a small bounded effect, and can scale both RACOS and SRACOS (main optimization	algorithm in ZOOpt) to 100,000-dimensional problems. 
 
 In this page, we will show how to use ZOOpt to optimize a high dimensional function.
 
