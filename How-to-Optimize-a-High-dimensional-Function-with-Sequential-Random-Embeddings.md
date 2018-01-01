@@ -23,8 +23,6 @@ def sphere_sre(solution):
 
 Then, define corresponding *objective* and *parameter*. 
 
-Key points list as follows:
-
 ```python
 # sre should be set True
 objective = Objective(sphere_sre, dim, sre=True)
