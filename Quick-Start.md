@@ -56,14 +56,14 @@ Then, use ZOOpt to optimize a 100-dimension Ackley function
 
 ```python
 from zoopt import Dimension, Objective, Parameter, ExpOpt
-from fx import ackley
-
 
 if __name__ == '__main__':
     dim = 100  # dimension
     objective = Objective(ackley, Dimension(dim, [[-1, 1]] * dim, [True] * dim))  # setup objective
     parameter = Parameter(budget=100 * dim)
-    solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)
+    # repeat: repeat times of the optimization
+    # plot: whether to plot optimization progress
+    solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)  
 ```
 
 For a few seconds, the optimization is done. Visualized optimization progress looks like
