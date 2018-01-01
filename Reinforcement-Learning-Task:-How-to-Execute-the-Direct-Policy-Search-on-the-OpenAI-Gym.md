@@ -16,7 +16,7 @@ gym_task.new_nnmodel(layers)  # construct a neural network
 gym_task.set_max_step(max_step)  # set max step in gym
 ```
 
-1. Define corresponding *objective* and *parameter*. 
+2. Define corresponding *objective* and *parameter*. 
 
 ```python
 # set dimension
@@ -33,7 +33,7 @@ objective = Objective(gym_task.sum_reward, dim)
 parameter = Parameter(budget=budget,terminal_value=terminal_value)
 ```
 
-1. Optimize.
+3. Optimize.
 
 ```python
 solution_list = ExpOpt.min(objective, parameter, repeat=repeat)
