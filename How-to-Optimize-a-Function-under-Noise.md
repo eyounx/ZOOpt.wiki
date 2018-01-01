@@ -69,7 +69,7 @@ def minimize_ackley_continuous_noisy():
         # non_update_allowed=500 and resample_times=100 means if the best solution doesn't change for 500 budgets,
         # the best solution will be evaluated repeatedly for 100 times
         parameter = Parameter(budget=budget, suppression=True, non_update_allowed=500, resample_times=100)
-
+        parameter.set_positive_size(5)
         # perform the optimization
         solution = Opt.min(objective, parameter)
 
