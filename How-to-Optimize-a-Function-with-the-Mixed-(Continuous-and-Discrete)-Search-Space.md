@@ -3,8 +3,8 @@ In some cases, search space consists of both continuous subspace and discrete su
 We define a variant of  Sphere function in fx.py for minimization.
 
 ```python
-# Sphere function for mixed optimization
 def sphere_mixed(solution):
+    """Sphere function for mixed optimization"""
     x = solution.get_x()
     value = sum([i*i for i in x])
     return value
