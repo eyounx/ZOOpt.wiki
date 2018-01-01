@@ -67,7 +67,7 @@ if __name__ == '__main__':
 ```
 
 For a few seconds, the optimization is done. The terminal/command line will show optimization result
-<table border=0><tr><td width="400px"><img src="https://github.com/eyounx/ZOOpt/blob/dev/img/quick_start_cmd.png?raw=true" alt="Expeirment results"/></td></tr></table>
+<table border=0><tr><td width="500px"><img src="https://github.com/eyounx/ZOOpt/blob/dev/img/quick_start_cmd.png?raw=true" alt="Expeirment results"/></td></tr></table>
 Visualized optimization progress looks like
 
 <table border=0><tr><td width="400px"><img src="https://github.com/eyounx/ZOOpt/blob/dev/img/quick_start.png?raw=true" alt="Expeirment results"/></td></tr></table>
