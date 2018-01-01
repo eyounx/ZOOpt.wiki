@@ -24,7 +24,35 @@ def ackley_noise_creator(mu, sigma):
     return lambda solution: ackley(solution) + np.random.normal(mu, sigma, 1)
 ```
 
-Then, use ZOOpt to optimize this function.
+Then, define corresponding *objective* and *parameter*. 
+
+To use noise handling method in ZOOpt, user should  set **balance_rate** in *objective* and **suppression=True**, **non_update_allowed**, **resample_times** in *parameter*.
+
+```python
+ackley_noise_func = ackley_noise_creator(0, 0.1)
+dim_size = 100  # dimensions
+dim_regs = [[-1, 1]] * dim_size  # dimension range
+dim_tys = [True] * dim_size  # dimension type : real
+dim = Dimension(dim_size, dim_regs, dim_tys)  # form up the dimension object
+objective = Objective(ackley_noise_func, dim, balance_rate=0.5)  # form up the objective function
+```
+
+```python
+budget = 200000  
+# number of calls to the objective function
+# suppression=True means optimize with value suppression, which is a noise handling method
+# non_update_allowed=500 and resample_times=100 means if the best solution doesn't change for 500 budgets, the best solution will be evaluated repeatedly for 100 times
+parameter = Parameter(budget=budget, suppression=True, non_update_allowed=500, resample_times=100)
+parameter.set_positive_size(5)
+```
+
+Finally, use ZOOpt to optimize this function.
+
+```python
+solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)
+```
+
+The whole process lists below.
 
 ```python
 def minimize_ackley_continuous_noisy():
@@ -52,8 +80,6 @@ def minimize_ackley_continuous_noisy():
 if __name__ == '__main__':
     minimize_ackley_continuous_noisy()
 ```
-
-
 
 For a few seconds, the optimization is done. Visualized optimization progress looks like
 
