@@ -1,3 +1,5 @@
+The set cover problem is a classical question in combinatorics, computer science and complexity theory. It is one of Karp's 21 NP-complete problems shown to be NP-complete in 1972.
+
 We define the SetCover  function in fx.py for minimization.
 
 ```python
