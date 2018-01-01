@@ -1,6 +1,6 @@
 Direct policy search often results in high-quality policies in complex reinforcement learning problems, which employs some optimization algorithms to search the parameters of the policy for maximizing the its total reward. 
 
-ZOOpt can work well on direct policy search with the help of SRacos.
+ZOOpt can work well on the direct policy search on the OpenAI Gym with the help of SRacos.
 
 This page will show how to use ZOOpt to execute direct policy search on the OpenAI Gym.
 
