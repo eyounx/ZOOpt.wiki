@@ -1,6 +1,6 @@
 [Quick Start](https://github.com/eyounx/ZOOpt/wiki/Quick-Start)
 
-[Generic process to use ZOOpt]()
+[A Generic Process to Use ZOOpt](https://github.com/eyounx/ZOOpt/wiki/A-Generic-Process-to-Use-ZOOpt)
 
 [Commonly used parameter setting in ZOOpt]()
 
