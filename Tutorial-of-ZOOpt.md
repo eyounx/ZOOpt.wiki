@@ -2,7 +2,7 @@
 
 [A Generic Process to Use ZOOpt](https://github.com/eyounx/ZOOpt/wiki/A-Generic-Process-to-Use-ZOOpt)
 
-[Commonly used parameter setting in ZOOpt]()
+[Commonly Used Parameter Setting in ZOOpt]()
 
 [How to Optimize a Discrete Function](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-Discrete-Function)
 
