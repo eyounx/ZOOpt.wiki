@@ -6,7 +6,7 @@ This package requires the following packages:
 
 - Python version 2.7 or 3.5
 - `numpy` http://www.numpy.org
-- `matplotlib`  http://matplotlib.org/
+- `matplotlib`  http://matplotlib.org/ (optional for plot drawing)
 
 The easiest way to get these is to use [pip](https://pypi.python.org/pypi/pip) or [conda](https://www.anaconda.com/what-is-anaconda/) environment manager. Typing the following command in your terminal will install all required packages in your Python environment.
 
