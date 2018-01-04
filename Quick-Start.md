@@ -97,4 +97,4 @@ Visualized optimization progress looks like
 
 <table border=0><tr><td width="400px"><img src="https://github.com/eyounx/ZOOpt/blob/dev/img/quick_start.png?raw=true" alt="Expeirment results"/></td></tr></table>
 
-More examples are available in the `example` fold.
+The rest of the tutorial introduces more functions of ZOOpt.
