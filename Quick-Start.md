@@ -50,8 +50,37 @@ Ackley function is a classical function with many local minima. In 2-dimension, 
 
 <table border=0><tr><td width="400px"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Ackley%27s_function.pdf/page1-400px-Ackley%27s_function.pdf.jpg" alt="Expeirment results"/></td></tr></table>
 
-Then, use ZOOpt to optimize a 100-dimension Ackley function
+We then use ZOOpt to optimize a 100-dimension Ackley function:
 
+1. import components from zoopt, where `ExpOpt` is the experiment-purpose replacement of `Opt`
+```python
+from zoopt import Dimension, Objective, Parameter, ExpOpt
+```
+2. set the dimension
+```python
+dim = 100  # dimension
+```
+3. setup the `Dimension` object
+```python
+dimobj = Dimension(dim, [[-1, 1]] * dim, [True] * dim)
+```
+4. setup the `Objective` object defining the function to be minimized
+```python
+objective = Objective(ackley, dimobj) 
+```
+5. setup the parameters of the optimization algorithms. The minimum variable is the budget size
+```python
+parameter = Parameter(budget=100 * dim)
+```
+6. perform the optimization by
+```python
+solution = Opt.min(objective, parameter)
+```
+or using the ExpOpt for experiments, supporting multi-repeat and ploting,
+```python
+solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)  
+```
+Finally the whole piece of the code for optimization is:
 ```python
 from zoopt import Dimension, Objective, Parameter, ExpOpt
 
@@ -59,8 +88,6 @@ if __name__ == '__main__':
     dim = 100  # dimension
     objective = Objective(ackley, Dimension(dim, [[-1, 1]] * dim, [True] * dim))  # setup objective
     parameter = Parameter(budget=100 * dim)
-    # repeat: repeat times of the optimization
-    # plot: whether to plot optimization progress
     solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)  
 ```
 
