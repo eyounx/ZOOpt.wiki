@@ -33,7 +33,7 @@ $ python setup.py install
 
 ## A quick example
 
-We define the Ackley function for minimization
+We define the Ackley function for minimization (note that this function is for arbitrary dimensions, determined by the solution)
 
 ```python
 def ackley(solution):
