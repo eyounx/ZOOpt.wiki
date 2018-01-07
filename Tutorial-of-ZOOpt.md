@@ -10,8 +10,8 @@
 
 [How to Optimize a Function with the Mixed (Continuous and Discrete) Search Space](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-Function-with-the-Mixed-(Continuous-and-Discrete)-Search-Space)
 
-[How to Optimize a Function under Noise](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-Function-under-Noise)
+[How to Optimize a Noisy Function](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-Noisy-Function)
 
-[How to Optimize a High-dimensional Function with Sequential Random Embeddings](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-High-dimensional-Function-with-Sequential-Random-Embeddings)
+[How to Optimize a High-dimensional Function](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-High-dimensional-Function)
 
 [Reinforcement Learning Task: How to Execute the Direct Policy Search on the OpenAI Gym](https://github.com/eyounx/ZOOpt/wiki/Reinforcement-Learning-Task:-How-to-Execute-the-Direct-Policy-Search-on-the-OpenAI-Gym)
