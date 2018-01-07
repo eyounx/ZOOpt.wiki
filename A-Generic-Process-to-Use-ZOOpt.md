@@ -2,8 +2,8 @@
 
 In ZOOpt, an optimization problem is abstracted in several components: `Objective`, `Dimension`, `Parameter`, and `Solution`, each is a Python class. 
 
-An `Objective` object is initialized with a function and a `Dimension` object as the input, where the `Dimension` object defines the dimension size and boundaries of the search space. A `Parameter` object specifies algorithm parameters. ZOOpt is able to automatically choose parameters for a range of problem, leaving only
-one parameter of the optimization budget (i.e. the number of solution evaluations) needed to be manually determined according to the time of the user. The `Opt.min` function makes the optimization happen, and returns a `Solution` object which contains the final solution and the function value. Moreover, after the optimization, the 'Objective` object contains the history of the optimization for observation. 			
+An `Objective` object is initialized with a function and a `Dimension` object as the input, where the `Dimension` object defines the dimension size and boundaries of the search space. A `Parameter` object specifies algorithm parameters. ZOOpt is able to automatically choose parameters for a range of problems, leaving only
+one parameter of the optimization budget (i.e. the number of solution evaluations) needed to be manually determined according to the time of the user. The `Opt.min` function makes the optimization happen, and returns a `Solution` object which contains the final solution and the function value. Moreover, after the optimization, the `Objective` object contains the history of the optimization for observation. 			
 
 ## Generic Process to Use ZOOpt
 
