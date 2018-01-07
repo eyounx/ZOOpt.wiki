@@ -10,8 +10,8 @@ one parameter of the optimization budget (i.e. the number of solution evaluation
 The Generic process to use ZOOpt contains four steps
 
 - Define an objective function `f`
-- Define a `Dimension` objective `dim`, then use `f` and `dim` to construct an `Objective` object
-- Define a `Parameter` objective `par`
+- Define a `Dimension` object `dim`, then use `f` and `dim` to construct an `Objective` object
+- Define a `Parameter` object `par`
 - Use `Opt.min` or `ExpOpt.min` to optimize
 
 ## Details of the Generic Process
@@ -89,7 +89,7 @@ print(sol.get_x(), sol.get_value())
 ```python
 class ExpOpt:
     @staticmethod
-	def min(objective, parameter, repeat=1, best_n=None, plot=False, plot_file=None, seed=None):
+    def min(objective, parameter, repeat=1, best_n=None, plot=False, plot_file=None, seed=None):
 ```
 
 `repeat` indicates the number of repetitions of the optimization (each starts from scratch). `best_n` is a parameter for result analysis,  `best_n` is an integer and equals to `repeat` by default. `ExpOpt.min` will print the average value and the standard deviation of the `best_n` best results among the returned solution list. `plot` determines whether to plot the regret curve on screen during the optimization progress. When `plot=True`, the procedure will be blocked and show figure during its running if `plot_file` is not given. Otherwise, the procedure will save the figures to disk without blocking. `seed` is a parameter to set random seed in optimization.
