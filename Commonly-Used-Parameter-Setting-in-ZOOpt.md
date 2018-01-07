@@ -137,7 +137,7 @@ ZOOpt implements a high-dimensionality handling method called sequential random 
 parameter = Parameter(budget=100000, high_dim_handling=True, sre=True, num_sre=5, low_dimension=Dimension(10, [[-1, 1]] * 10, [True] * 10), withdraw_alpha=Dimension(1, [[-1, 1]], [True]))
 ```
 
-To use  `SRE` in ZOOpt, `high_dim_handling` and `sre` should be set to `True`. `num_sre`, `low_dimension` and `withdraw_alpha` are parameters used in `SRE` and should be provided by users. `num_sre` means the number of sequential random embedding. `low_dimension` stands for the low dimension `SRE` embeds in. `withdraw_alpha` , a withdraw variable to the previous solution, is a `Dimension` object with only one dimension.
+To use  `SRE` in ZOOpt, `high_dim_handling` and `sre` should be set to `True`. `num_sre`, `low_dimension` and `withdraw_alpha` are parameters used in `SRE` and should be provided by users. `num_sre` means the number of sequential random embedding. `low_dimension` stands for the low dimension `SRE` projects to. `withdraw_alpha` , a withdraw variable to the previous solution, is a `Dimension` object with only one dimension. `variance_A` is an optimal parameter, it specifies the variance of the projection matrix A. By default `variance_A` equals to *1/d* (*d* is the dimension size of the `low_dimension`). In most cases, it's not necessary for users to provide this parameter.
 
 ## Other useful parameters in the `Parameter` object
 
