@@ -76,7 +76,7 @@ parameter = Parameter(budget=100 * dim)
 ```python
 solution = Opt.min(objective, parameter)
 ```
-or using the ExpOpt for experiments, supporting multi-repeat and ploting,
+or using the `ExpOpt` (from v0.2) for experiments, supporting multi-repeat and ploting,
 ```python
 solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)  
 ```
