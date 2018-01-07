@@ -1,14 +1,4 @@
-​​​With the aim of supporting machine learning tasks, ZOOpt includes a set of methods that are efficient and performance-guaranteed, with addons handling noise and high-dimensionality.
-
-So far, Tasks ZOOpt can handle include
-
-- Optimize a function with the continuous search space
-- Optimize a function with the discrete search space
-- Optimize a function with the mixed search space
-- Optimize a noisy function
-- Optimize a high-dimensionality function
-
-This page will introduce parameter setting in these tasks.
+​​​With the aim of supporting machine learning tasks, ZOOpt includes a set of methods that are efficient and performance-guaranteed, with addons handling noise and high-dimensionality. This page explains parameters of ZOOpt.
 
 ## Parameters in `Dimension`, `Objective` and `Parameter`
 
