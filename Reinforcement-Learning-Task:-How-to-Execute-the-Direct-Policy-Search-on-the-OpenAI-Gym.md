@@ -38,7 +38,7 @@ This function do following things
 - Optimize.
 
   ```python
-  solution_list = ExpOpt.min(objective, parameter, repeat=repeat)
+  solution_list = ExpOpt.min(objective, parameter, repeat=repeat, plot=True)
   ```
 
   ​The whole process lists below.
