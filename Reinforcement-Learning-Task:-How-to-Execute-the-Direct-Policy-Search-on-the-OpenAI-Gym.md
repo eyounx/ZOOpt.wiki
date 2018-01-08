@@ -6,40 +6,42 @@ To simplify this procedure, we provide necessary APIs in `example/direct_policy_
 
 Then we provide a function for running test in `example/direct_policy_search_for_gym/example.py` file.
 
-key points of this function list as follows:
+This function do following things
 
-1. Construct a GymTask environment.
+- Construct a GymTask environment.
 
-```python
-gym_task = GymTask(task_name)  # choose a task by name
-gym_task.new_nnmodel(layers)  # construct a neural network
-gym_task.set_max_step(max_step)  # set max step in gym
-```
+  ```python
+  gym_task = GymTask(task_name)  # choose a task by name
+  gym_task.new_nnmodel(layers)  # construct a neural network
+  gym_task.set_max_step(max_step)  # set max step in gym
+  ```
 
-2. Define corresponding *objective* and *parameter*. 
+  ​
 
-```python
-# set dimension
-dim_size = gym_task.get_w_size()
-dim_regs = [[-10, 10]] * dim_size
-dim_tys = [True] * dim_size
-dim = Dimension(dim_size, dim_regs, dim_tys)
-# form up the objective function
-objective = Objective(gym_task.sum_reward, dim)
-```
+- Define corresponding *objective* and *parameter*. 
 
-```python
-# terminal_value: procedure will stop in advance if this value is reached, it is not necessary for this example.
-parameter = Parameter(budget=budget,terminal_value=terminal_value)
-```
+  ```python
+  # set dimension
+  dim_size = gym_task.get_w_size()
+  dim_regs = [[-10, 10]] * dim_size
+  dim_tys = [True] * dim_size
+  dim = Dimension(dim_size, dim_regs, dim_tys)
+  # form up the objective function
+  objective = Objective(gym_task.sum_reward, dim)
+  ```
 
-3. Optimize.
+  ```python
+  # terminal_value: procedure will stop in advance if this value is reached, it is not necessary for this example.
+  parameter = Parameter(budget=budget,terminal_value=terminal_value)
+  ```
 
-```python
-solution_list = ExpOpt.min(objective, parameter, repeat=repeat)
-```
+- Optimize.
 
-​	The whole process lists below.
+  ```python
+  solution_list = ExpOpt.min(objective, parameter, repeat=repeat)
+  ```
+
+  ​The whole process lists below.
 
 ```python
 from gym_task import GymTask
