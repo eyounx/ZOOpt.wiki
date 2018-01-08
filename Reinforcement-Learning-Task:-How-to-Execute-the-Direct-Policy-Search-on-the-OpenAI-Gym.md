@@ -4,7 +4,7 @@ This page will show how to use ZOOpt to execute direct policy search on the Open
 
 To simplify this procedure, we provide necessary APIs in `example/direct_policy_search_for_gym/gym_task.py` file.
 
-Then we provide a function for running test in `example/direct_policy_search_for_gym/example.py` file.
+Then we provide a function for running test in `example/direct_policy_search_for_gym/run.py` file.
 
 This function do following things
 
