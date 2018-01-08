@@ -2,13 +2,15 @@ In mathematical optimization, the [Ackley function](https://en.wikipedia.org/wik
 
 <table border=0><tr><td width="400px"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Ackley%27s_function.pdf/page1-400px-Ackley%27s_function.pdf.jpg" alt="Expeirment results"/></td></tr></table>
 
-We define the Ackley  function in fx.py for minimization
+We define the Ackley  function in simple_function.py for minimization
 
 ```python
 import numpy as np
 
 def ackley(solution):
-    """Ackley function for continuous optimization"""
+    """
+    Ackley function for continuous optimization
+    """
     x = solution.get_x()
     bias = 0.2
     ave_seq = sum([(i - bias) * (i - bias) for i in x]) / len(x)
@@ -43,7 +45,7 @@ solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)
 The whole process lists below.
 
 ```python
-from fx import sphere, ackley
+from simple_function import ackley
 from zoopt import Dimension, Objective, Parameter, ExpOpt
 
 
@@ -51,7 +53,7 @@ def minimize_ackley_continuous():
     """
     Continuous optimization example of minimizing the ackley function.
 
-    :return: no return
+    :return: no return value
     """
     dim_size = 100  # dimensions
     dim_regs = [[-1, 1]] * dim_size  # dimension range
