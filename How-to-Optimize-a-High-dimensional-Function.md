@@ -4,7 +4,7 @@ ZOOpt contains a high-dimensionality handling algorithm called sequential random
 
 In this page, we will show how to use ZOOpt to optimize a high dimensional function.
 
-We define a variant of  Sphere function in fx.py for minimization.
+We define a variant of  Sphere function in simple_function.py for minimization.
 
 ```python
 def sphere_sre(solution):
@@ -33,7 +33,7 @@ objective = Objective(sphere_sre, dim, sre=True)
 # num_sre means the number of sequential random embedding
 # low dimension means low dimensional solution space
 # withdraw_alpha is a withdraw variable for random embedding, set to Dimension(1, [[-1, 1]], [True]) in most cases
-parameter = Parameter(budget=budget, num_sre=5, low_dimension=Dimension(10, [[-1, 1]] * 10, [True] * 10),
+parameter = Parameter(budget=budget, high_dimensionality_handling=True, reducedim=True, num_sre=5, low_dimension=Dimension(10, [[-1, 1]] * 10, [True] * 10),
                           withdraw_alpha=Dimension(1, [[-1, 1]], [True]))
 ```
 
@@ -46,7 +46,7 @@ solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)
 The whole process lists below.
 
 ```python
-from fx import sphere_sre
+from simple_function import sphere_sre
 from zoopt import Dimension, Objective, Parameter, ExpOpt
 
 
@@ -54,18 +54,18 @@ def sphere_continuous_sre():
     """
     Example of minimizing high-dimensional sphere function with sequential random embedding.
 
-    :return: unused return
+    :return: no return value
     """
 
     dim_size = 10000  # dimensions
     dim_regs = [[-1, 1]] * dim_size  # dimension range
     dim_tys = [True] * dim_size  # dimension type : real
     dim = Dimension(dim_size, dim_regs, dim_tys)  # form up the dimension object
-    objective = Objective(sphere_sre, dim, sre=True)  # form up the objective function
+    objective = Objective(sphere_sre, dim)  # form up the objective function
 
     # setup algorithm parameters
     budget = 2000  # number of calls to the objective function
-    parameter = Parameter(budget=budget, num_sre=5, low_dimension=Dimension(10, [[-1, 1]] * 10, [True] * 10),
+    parameter = Parameter(budget=budget, high_dimensionality_handling=True, reducedim=True, num_sre=5, low_dimension=Dimension(10, [[-1, 1]] * 10, [True] * 10),
                           withdraw_alpha=Dimension(1, [[-1, 1]], [True]))
 
     solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)
@@ -78,4 +78,4 @@ For a few seconds, the optimization is done.  Visualized optimization progress l
 
 <table border=0><tr><td width="400px"><img src="https://github.com/eyounx/ZOOpt/blob/dev/img/sphere_continuous_sre.png?raw=true" alt="Expeirment results"/></td></tr></table>
 
-More concrete examples are available in the `example/sequential_random_embedding/continuous_sphere_sre.py` file .
+More concrete examples are available in the `example/sequential_random_embedding/continuous_sre_opt.py` file .
