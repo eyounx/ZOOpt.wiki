@@ -4,9 +4,9 @@
 
 [Explanation of Parameters in ZOOpt](https://github.com/eyounx/ZOOpt/wiki/Explanation-of-Parameters-in-ZOOpt)
 
-[How to Optimize a Discrete Function](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-Discrete-Function)
-
 [How to Optimize a Continuous Function](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-Continuous-Function)
+
+[How to Optimize a Discrete Function](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-Discrete-Function)
 
 [How to Optimize a Function with the Mixed (Continuous and Discrete) Search Space](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-Function-with-the-Mixed-(Continuous-and-Discrete)-Search-Space)
 
