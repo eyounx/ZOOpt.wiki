@@ -45,7 +45,7 @@ class Parameter:
             	 precision=None, uncertain_bits=None, intermediate_result=False, intermediate_freq=100, autoset=True,
                  noise_handling=False, resampling=False, suppression=False, ponss=False, ponss_theta=None, ponss_b=None,
                  non_update_allowed=500, resample_times=100, balance_rate=0.5, high_dim_handling=False, reducedim=False, num_sre=5,
-                 low_dimension=None, withdraw_alpha=None, variance_A=None):
+                 low_dimension=None, withdraw_alpha=Dimension(1, [[-1, 1]], [True]), variance_A=None):
 ```
 
 - `budget` is the only indispensable parameter of all tasks, it means the number of calls to the objective function. 
@@ -130,7 +130,7 @@ To use `SSRACOS` in ZOOpt, `noise_handling` and `suppression` should be set to `
 `PONSS` is a variant of `POSS` and designed to solve noisy subset selection problems.
 
 ```python
-parameter = Parameter(algorithm='poss', budget=20000, noise_handling=True, ponss=True, ponss_theta=0.5, ponss_b=8)
+parameter = Parameter(budget=20000, algorithm='poss', noise_handling=True, ponss=True, ponss_theta=0.5, ponss_b=8)
 
 ```
 
@@ -141,10 +141,10 @@ To use `PONSS` in ZOOpt, `noise_handling` and `ponss` should be set to `True`.  
 ZOOpt implements a high-dimensionality handling method called sequential random embedding (`SRE`).
 
 ```python
-parameter = Parameter(budget=100000, high_dim_handling=True, reducedim=True, num_sre=5, low_dimension=Dimension(10, [[-1, 1]] * 10, [True] * 10), withdraw_alpha=Dimension(1, [[-1, 1]], [True]))
+parameter = Parameter(budget=100000, high_dim_handling=True, reducedim=True, num_sre=5, low_dimension=Dimension(10, [[-1, 1]] * 10, [True] * 10))
 ```
 
-To use  `SRE` in ZOOpt, `high_dim_handling` and `reducedim` should be set to `True`. `num_sre`, `low_dimension` and `withdraw_alpha` are parameters used in `SRE` and should be provided by users. `num_sre` means the number of sequential random embedding. `low_dimension` stands for the low dimension `SRE` projects to. `withdraw_alpha` , a withdraw variable to the previous solution, is a `Dimension` object with only one dimension. `variance_A` is an optimal parameter, it specifies the variance of the projection matrix A. By default `variance_A` equals to *1/d* (*d* is the dimension size of the `low_dimension`). In most cases, it's not necessary for users to provide this parameter.
+To use  `SRE` in ZOOpt, `high_dim_handling` and `reducedim` should be set to `True`. `num_sre`, `low_dimension` and `withdraw_alpha` are parameters used in `SRE` and should be provided by users. `num_sre` means the number of sequential random embedding. `low_dimension` stands for the low dimension `SRE` projects to. `withdraw_alpha` and `variance_A` are optimal parameters. `withdraw_alpha`, a withdraw variable to the previous solution, is a `Dimension` object with only one dimension. `variance_A` specifies the variance of the projection matrix A. By default, `withdraw_alpha` equals to `Dimension(1, [[-1, 1]], [True])` and `variance_A` equals to `1/d` (`d` is the dimension size of the `low_dimension`). In most cases, it's not necessary for users to provide them.
 
 ## Other useful parameters in the `Parameter` object
 
