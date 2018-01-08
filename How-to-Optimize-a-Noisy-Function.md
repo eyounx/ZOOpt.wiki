@@ -59,6 +59,9 @@ solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)
 The whole process lists below.
 
 ```python
+from simple_function import ackley, ackley_noise_creator
+from zoopt import Dimension, Objective, Parameter, ExpOpt, Solution
+
 def minimize_ackley_continuous_noisy():
     """
     SSRacos example of minimizing ackley function under Gaussian noise
