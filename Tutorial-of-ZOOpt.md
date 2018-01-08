@@ -14,4 +14,4 @@
 
 [How to Optimize a High-dimensional Function](https://github.com/eyounx/ZOOpt/wiki/How-to-Optimize-a-High-dimensional-Function)
 
-[Reinforcement Learning Task: How to Execute the Direct Policy Search on the OpenAI Gym](https://github.com/eyounx/ZOOpt/wiki/Reinforcement-Learning-Task:-How-to-Execute-the-Direct-Policy-Search-on-the-OpenAI-Gym)
+[Reinforcement Learning Task: Direct Policy Search in OpenAI Gym](https://github.com/eyounx/ZOOpt/wiki/Reinforcement-Learning-Task:-Direct-Policy-Search-in-OpenAI-Gym)
