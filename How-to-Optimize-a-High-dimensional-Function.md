@@ -1,6 +1,6 @@
 Derivative-free optimization methods are suitable for sophisticated optimization problems, while are hard to scale to high dimensionality (e.g., larger than 1,000). 
 
-ZOOpt contains a high-dimensionality handling algorithm called sequential random embedding (SRE). SRE runs the optimization algorithms in the low-dimensional space, where the function values of solutions are evaluated via the embedding into the original high-dimensional space sequentially. SRE is effective for the function class that all dimensions may affect the function value but many of them only have a small bounded effect, and can scale both RACOS and SRACOS (main optimization	algorithm in ZOOpt) to 100,000-dimensional problems. 
+ZOOpt contains a high-dimensionality handling algorithm called sequential random embedding (SRE). SRE runs the optimization algorithms in the low-dimensional space, where the function values of solutions are evaluated via the embedding into the original high-dimensional space sequentially. SRE is effective for the function class that all dimensions may affect the function value but many of them only have a small bounded effect, and can scale both RACOS and SRACOS (the main optimization	algorithm in ZOOpt) to 100,000-dimensional problems. 
 
 In this page, we will show how to use ZOOpt to optimize a high dimensional function.
 
@@ -32,9 +32,7 @@ objective = Objective(sphere_sre, dim, sre=True)
 # num_sre, low_dimension, withdraw_alpha should be set for sequential random embedding
 # num_sre means the number of sequential random embedding
 # low dimension means low dimensional solution space
-# withdraw_alpha is a withdraw variable for random embedding, set to Dimension(1, [[-1, 1]], [True]) in most cases
-parameter = Parameter(budget=budget, high_dimensionality_handling=True, reducedim=True, num_sre=5, low_dimension=Dimension(10, [[-1, 1]] * 10, [True] * 10),
-                          withdraw_alpha=Dimension(1, [[-1, 1]], [True]))
+parameter = Parameter(budget=budget, high_dimensionality_handling=True, reducedim=True, num_sre=5, low_dimension=Dimension(10, [[-1, 1]] * 10, [True] * 10))
 ```
 
 Finally, use ZOOpt to optimize.
@@ -65,8 +63,7 @@ def sphere_continuous_sre():
 
     # setup algorithm parameters
     budget = 2000  # number of calls to the objective function
-    parameter = Parameter(budget=budget, high_dimensionality_handling=True, reducedim=True, num_sre=5, low_dimension=Dimension(10, [[-1, 1]] * 10, [True] * 10),
-                          withdraw_alpha=Dimension(1, [[-1, 1]], [True]))
+    parameter = Parameter(budget=budget, high_dimensionality_handling=True, reducedim=True, num_sre=5, low_dimension=Dimension(10, [[-1, 1]] * 10, [True] * 10))
 
     solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)
 
