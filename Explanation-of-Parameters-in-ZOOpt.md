@@ -13,10 +13,11 @@ class Dimension:
     """
      def __init__(self, size=0, regs=[], tys=[], order=[]):
 ```
-* `size` is an integer indicating the dimension size. 
-* `regs` is a list contains the search space of each dimension (search space is a two-element list showing the range of each dimension, e.g., [-1, 1] for the range from -1 to 1). 
-* `tys` is a list of boolean value, `True` means continuous in this dimension and `False` means discrete. 
-* `order` is a list of boolean value, `True` means this dimension has a partial order relation and `False` means not. The boolean value in `order` is effective only when this dimension is discrete. By default, `order=[False] * size`. In most cases, `order` is optional.
+
+- `size` is an integer indicating the dimension size. 
+- `regs` is a list contains the search space of each dimension (search space is a two-element list showing the range of each dimension, e.g., [-1, 1] for the range from -1 to 1). 
+- `tys` is a list of boolean value, `True` means continuous in this dimension and `False` means discrete. 
+- `order` is a list of boolean value, `True` means this dimension has a partial order relation and `False` means not. The boolean value in `order` is effective only when this dimension is discrete. By default, `order=[False] * size`. In most cases, `order` is optional.
 
 ### Objective
 
@@ -25,12 +26,13 @@ class Objective:
     """
     This class represents the objective function and its associated variables
     """
-    def __init__(self, func=None, dim=None, constraint=None, resample_func=None, balance_rate=1):
+    def __init__(self, func=None, dim=None, constraint=None, resample_func=None):
 ```
-* `func` is the objective function to be optimized. Indispensable parameter for all tasks. 
-* `dim` is a `Dimension` object describing information of the search space. Indispensable parameter for all tasks.  
-* `constraint` is set for subset selection algorithm `POSS`. Optional parameter.
-* `resample_func` and `balance_rate` is set for `SSRACOS`,  a noise handling variant of  general optimization method `SRACOS`. Optional parameters
+
+- `func` is the objective function to be optimized. Indispensable parameter for all tasks. 
+- `dim` is a `Dimension` object describing information of the search space. Indispensable parameter for all tasks.  
+- `constraint` is set for subset selection algorithm `POSS`. Optional parameter.
+- `resample_func` and `balance_rate` is set for `SSRACOS`,  a noise handling variant of  general optimization method `SRACOS`. Optional parameters
 
 ### Parameter
 
@@ -42,22 +44,23 @@ class Parameter:
     def __init__(self, algorithm=None, budget=0, init_samples=None, time_budget=None, terminal_value=None, sequential=True,
             	 precision=None, uncertain_bits=None, intermediate_result=False, intermediate_freq=100, autoset=True,
                  noise_handling=False, resampling=False, suppression=False, ponss=False, ponss_theta=None, ponss_b=None,
-                 non_update_allowed=500, resample_times=100, high_dim_handling=False, sre=False, num_sre=5,
+                 non_update_allowed=500, resample_times=100, balance_rate=0.5, high_dim_handling=False, reducedim=False, num_sre=5,
                  low_dimension=None, withdraw_alpha=None, variance_A=None):
 ```
-* `budget` is the only indispensable parameter of all tasks, it means the number of calls to the objective function. 
-* `autoset` is `True` by default. If `autoset=False`, users should control all the algorithm parameters.
-* `algorithm` is the optimization algorithm that ZOOpt uses, can be 'racos' or 'poss'. By default it is set to 'racos'. When the solution space is binary and a constraint function has been set, the default algorithm is 'poss'.
-* `init_samples` is a list of samples (`Solution` objects) provided by user. By default it is `None` and the algorithm will randomly sample initial solutions. If the users do have some initial samples, set the samples to `init_samples`, and these samples will be added into the first sampled solution set. 
-* `time_budget` set the time limit of the optimization algorithm. If running time exceeds this value, the optimization algorithm will return the best solution immediately. 
-* `terminal_value` is set for early stop. The optimization procedure will stop if the function value reaches `terminal_value`
-* `sequential` switches between `RACOS` and `SRACOS` optimization algorithms. `sequential` equals to `True` by default and ZOOpt will use `SRACOS`. Otherwise, ZOOpt will use `RACOS`. 
-* `precision` sets the precision of the result. 
-* `uncertain_bits` sets the number of uncertain bits in `RACOS`, `SRACOS`, and `SSRACOS`. 
-* `intermediate_result` and `intermediate_freq` are set for showing intermediate results during the optimization progress. The procedure will show the best solution every `intermediate_freq` calls to the objective function if `intermediate_result=True`. 
-* `noise_handling`, `resampling`, `suppression`, `ponss`, `ponss_theta`, `ponss_b`, `non_update_allowed`, `resample_times` are set for noise handling. 
-* `high_dim_handling`, `sre`, `num_sre`, `low_dimension`, `withdraw_alpha`, `variance_A` are set for high-dimensionality handling. 
-Details of parameter setting for noise handling and high-dimensionality handling in ZOOpt will be discussed in the next part.
+
+- `budget` is the only indispensable parameter of all tasks, it means the number of calls to the objective function. 
+- `autoset` is `True` by default. If `autoset=False`, users should control all the algorithm parameters.
+- `algorithm` is the optimization algorithm that ZOOpt uses, can be 'racos' or 'poss'. By default it is set to 'racos'. When the solution space is binary and a constraint function has been set, the default algorithm is 'poss'.
+- `init_samples` is a list of samples (`Solution` objects) provided by user. By default it is `None` and the algorithm will randomly sample initial solutions. If the users do have some initial samples, set the samples to `init_samples`, and these samples will be added into the first sampled solution set. 
+- `time_budget` set the time limit of the optimization algorithm. If running time exceeds this value, the optimization algorithm will return the best solution immediately. 
+- `terminal_value` is set for early stop. The optimization procedure will stop if the function value reaches `terminal_value`
+- `sequential` switches between `RACOS` and `SRACOS` optimization algorithms. `sequential` equals to `True` by default and ZOOpt will use `SRACOS`. Otherwise, ZOOpt will use `RACOS`. 
+- `precision` sets the precision of the result. 
+- `uncertain_bits` sets the number of uncertain bits in `RACOS`, `SRACOS`, and `SSRACOS`. 
+- `intermediate_result` and `intermediate_freq` are set for showing intermediate results during the optimization progress. The procedure will show the best solution every `intermediate_freq` calls to the objective function if `intermediate_result=True`. 
+- `noise_handling`, `resampling`, `suppression`, `ponss`, `ponss_theta`, `ponss_b`, `non_update_allowed`, `resample_times`, `balance_rate` are set for noise handling. 
+- `high_dim_handling`, `reducedim`, `num_sre`, `low_dimension`, `withdraw_alpha`, `variance_A` are set for high-dimensionality handling. 
+  Details of parameter setting for noise handling and high-dimensionality handling in ZOOpt will be discussed in the next part.
 
 ## Parameter setting in different tasks
 
@@ -138,10 +141,10 @@ To use `PONSS` in ZOOpt, `noise_handling` and `ponss` should be set to `True`.  
 ZOOpt implements a high-dimensionality handling method called sequential random embedding (`SRE`).
 
 ```python
-parameter = Parameter(budget=100000, high_dim_handling=True, sre=True, num_sre=5, low_dimension=Dimension(10, [[-1, 1]] * 10, [True] * 10), withdraw_alpha=Dimension(1, [[-1, 1]], [True]))
+parameter = Parameter(budget=100000, high_dim_handling=True, reducedim=True, num_sre=5, low_dimension=Dimension(10, [[-1, 1]] * 10, [True] * 10), withdraw_alpha=Dimension(1, [[-1, 1]], [True]))
 ```
 
-To use  `SRE` in ZOOpt, `high_dim_handling` and `sre` should be set to `True`. `num_sre`, `low_dimension` and `withdraw_alpha` are parameters used in `SRE` and should be provided by users. `num_sre` means the number of sequential random embedding. `low_dimension` stands for the low dimension `SRE` projects to. `withdraw_alpha` , a withdraw variable to the previous solution, is a `Dimension` object with only one dimension. `variance_A` is an optimal parameter, it specifies the variance of the projection matrix A. By default `variance_A` equals to *1/d* (*d* is the dimension size of the `low_dimension`). In most cases, it's not necessary for users to provide this parameter.
+To use  `SRE` in ZOOpt, `high_dim_handling` and `reducedim` should be set to `True`. `num_sre`, `low_dimension` and `withdraw_alpha` are parameters used in `SRE` and should be provided by users. `num_sre` means the number of sequential random embedding. `low_dimension` stands for the low dimension `SRE` projects to. `withdraw_alpha` , a withdraw variable to the previous solution, is a `Dimension` object with only one dimension. `variance_A` is an optimal parameter, it specifies the variance of the projection matrix A. By default `variance_A` equals to *1/d* (*d* is the dimension size of the `low_dimension`). In most cases, it's not necessary for users to provide this parameter.
 
 ## Other useful parameters in the `Parameter` object
 
