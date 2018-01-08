@@ -1,12 +1,12 @@
-# How to Optimize a Function with the Mixed (Continuous and Discrete) Search Space
+In some cases, the search space of the problem consists of both continuous subspace and discrete subspace. ZOOpt can solve this kind of problem easily.
 
-In some cases, search space of the problem consists of both continuous subspace and discrete subspace. ZOOpt can solve this kind of problem easily.
-
-We define the Sphere function in fx.py for minimization.
+We define the Sphere function in simple_function.py for minimization.
 
 ```python
 def sphere_mixed(solution):
-    """Sphere function for mixed optimization"""
+    """
+    Sphere function for mixed optimization
+    """
     x = solution.get_x()
     value = sum([i*i for i in x])
     return value
@@ -44,7 +44,7 @@ solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)
 The whole process lists below.
 
 ```python
-from fx import sphere_mixed
+from simple_function import sphere_mixed
 from zoopt import Dimension, Objective, Parameter, ExpOpt
 
 
@@ -53,7 +53,7 @@ def minimize_sphere_mixed():
     """
     Mixed optimization example of minimizing sphere function, which has mixed search search space.
 
-    :return: no return
+    :return: no return value
     """
 
     # setup optimization problem
@@ -71,7 +71,7 @@ def minimize_sphere_mixed():
             dim_tys.append(False)
     dim = Dimension(dim_size, dim_regs, dim_tys)
     objective = Objective(sphere_mixed, dim)  # form up the objective function
-    budget = 100 * dim_size  # number of calls to the objective function
+    budget = 100 * dim_size  # the number of calls to the objective function
     parameter = Parameter(budget=budget)
 
     solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)
