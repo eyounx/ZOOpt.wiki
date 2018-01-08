@@ -166,4 +166,18 @@ parameter = Parameter(..., intermediate_result=True, intermediate_freq=100, ...)
 
 In this example, the optimization procedure will print the best solution every 100 budgets. 
 
+### ​Set `train_size` and `positive_size` in `RACOS`, `SRACOS` and `SSRACOS` manully
+
+```python
+parameter = Parameter(budget=20000)
+parameter.set_train_size(22)
+parameter.set_positive_size(2)
+```
+
+`train_size` represents the size of the binary classification data set, which is a component of `RACOS`, `SRACOS` and `SSRACOS`. `positive_size` represents the size of the positive data among all data. `negetive_size` is set to `train_size` - `positive_size` automatically. It shouldn't be set manually.  
+
+In most cases, default setting can work well and there's no need to set them manually.
+
+​			
+​		
 ​	
