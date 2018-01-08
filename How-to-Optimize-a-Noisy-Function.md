@@ -1,8 +1,12 @@
+
+
 Many real-world environments are noisy, where solution evaluations are inaccurate due to the noise. Noisy evaluation can badly injure derivative-free optimization, as it may make a worse solution looks better. 
 
-We implement a noise handling method called value suppression in ZOOpt and combine it with a state-of-the-art derivative-free optimization algorithm SRacos. 
+Three noise handling methods are implemented in ZOOpt, respectively are resampling, value suppression for `SRACOS` (`SSRACOS`) and threshold selection for `POSS` (`PONSS`).
 
-In this page, we provide an example of how to use ZOOpt to optimize a noisy function.
+In this page, we provide examples of how to use the three noise handling methods in ZOOpt.
+
+## Re-sampling and Value Suppression
 
 We define the Ackley function under noise in simple_function.py for minimization.
 
@@ -28,9 +32,7 @@ def ackley_noise_creator(mu, sigma):
     return lambda solution: ackley(solution) + np.random.normal(mu, sigma, 1)
 ```
 
-Then, define corresponding *objective* and *parameter*. 
-
-To use noise handling method in ZOOpt, users should  set  **noise_handling=True**, **suppression=True**, **non_update_allowed**, **resample_times** in *parameter*.
+Then, define a corresponding *objective* object.
 
 ```python
 ackley_noise_func = ackley_noise_creator(0, 0.1)
@@ -41,56 +43,68 @@ dim = Dimension(dim_size, dim_regs, dim_tys)  # form up the dimension object
 objective = Objective(ackley_noise_func, dim)  # form up the objective function
 ```
 
+### Re-sampling
+
+To use Re-sampling noise handling method, `noise_handling` and `resampling` should be set to `True`. In addition, `resample_times` should be provided by users.
+
 ```python
-budget = 200000  
-# number of calls to the objective function
-# suppression=True means optimize with value suppression, which is a noise handling method
-# non_update_allowed=500 and resample_times=100 means if the best solution doesn't change for 500 budgets, the best solution will be evaluated repeatedly for 100 times
-parameter = Parameter(budget=budget, noise_handling=True, suppression=True, non_update_allowed=500, resample_times=100)
+parameter = Parameter(budget=200000, noise_handling=True, resampling=True, resample_times=10)
+# This setting is alternative
 parameter.set_positive_size(5)
 ```
 
-Finally, use ZOOpt to optimize this function.
+### Value Suppression for `SRACOS` (`SSRACOS`)
+
+ To use `SSRACOS` noise handling method, `noise_handling` and `suppression` should  be set to `True`. In addition, `non_update_allowed`, `resample_times` and `balance_rate` should be provided by users.
+
+```python
+# non_update_allowed=500 and resample_times=100 means if the best solution doesn't change for 500 budgets, the best solution will be evaluated repeatedly for 100 times
+# balance_rate is a parameter for exponential weight average of several evaluations of one sample.
+parameter = Parameter(budget=200000, noise_handling=True, suppression=True, non_update_allowed=500, resample_times=100, balance_rate=0.5)
+# This setting is alternative
+parameter.set_positive_size(5)
+```
+
+Finally, use `ExpOpt.min` to optimize this function.
 
 ```python
 solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)
 ```
 
-The whole process lists below.
+##  Threshold Selection for `POSS` (`PONSS`)
+
+A sparse regression problem is defined in `example/sparse_regression/sparse_mse.py` .
+
+Then define a corresponding *objective* object.
 
 ```python
-from simple_function import ackley, ackley_noise_creator
-from zoopt import Dimension, Objective, Parameter, ExpOpt, Solution
+from sparse_mse import SparseMSE
+from zoopt import Objective, Parameter, ExpOpt
+from math import exp
 
-def minimize_ackley_continuous_noisy():
-    """
-    SSRacos example of minimizing ackley function under Gaussian noise
+# load data file
+mse = SparseMSE('sonar.arff')
+mse.set_sparsity(8)
 
-    :return: no return
-    """
-    ackley_noise_func = ackley_noise_creator(0, 0.1)
-    dim_size = 100  # dimensions
-    dim_regs = [[-1, 1]] * dim_size  # dimension range
-    dim_tys = [True] * dim_size  # dimension type : real
-    dim = Dimension(dim_size, dim_regs, dim_tys)  # form up the dimension object
-    objective = Objective(ackley_noise_func, dim)  # form up the objective function
-    
-    budget = 200000  # number of calls to the objective function
-    # noise_handling=True, suppression=True means optimizing with value suppression, which is a noise handling method
-    # non_update_allowed=500 and resample_times=100 means if the best solution doesn't change for 500 budgets,
-    # the best solution will be evaluated repeatedly for 100 times
-    # balance_rate is a parameter for exponential weight average of several evaluations of one sample
-    parameter = Parameter(budget=budget, noise_handling=True, suppression=True, non_update_allowed=500, resample_times=100, balance_rate=0.5)
-    parameter.set_positive_size(5)
-
-    solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)
-
-if __name__ == '__main__':
-    minimize_ackley_continuous_noisy()
+# setup objective
+objective = Objective(func=mse.loss, dim=mse.get_dim(), constraint=mse.constraint)
 ```
 
-For a few seconds, the optimization is done. Visualized optimization progress looks like
+To use `PONSS` noise handling method, `algorithm` should be set to `'poss'` and `noise_handling`, `ponss` should be set to `True`. In addition, `ponss_theta` and `ponss_b` should be provided by users.
 
-<table border=0><tr><td width="400px"><img src="https://github.com/eyounx/ZOOpt/blob/dev/img/ackley_continuous_noisy_figure.png?raw=true" alt="Expeirment results"/></td></tr></table>
+```python
+# ponss_theta and ponss_b are parameters used in PONSS algorithm and should be provided by users. ponss_theta stands
+    # for the threshold. ponss_b limits the number of solutions in the population set.
+parameter = Parameter(algorithm='poss', noise_handling=True, ponss=True, ponss_theta=0.5, ponss_b=mse.get_k(),
+                          budget=2 * exp(1) * (mse.get_sparsity() ** 2) * mse.get_dim().get_size())
+```
 
-More concrete examples are available in the `example/simple_functions/opt_under_noise.py` file.
+Finally, use `ExpOpt.min` to optimize this function.
+
+```python
+solution_list = ExpOpt.min(objective, parameter, repeat=1, plot=True)
+```
+
+
+
+More concrete examples are available in the `example/simple_functions/opt_under_noise.py`  and `example/sparse_regression/ponss_opt.py`.
