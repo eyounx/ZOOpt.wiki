@@ -39,7 +39,9 @@ class SetCover:
         self.__subset.append([0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1])
 
     def fx(self, solution):
-        """objective function"""
+        """
+        objective function
+        """
         x = solution.get_x()
         allweight = 0
         countw = 0
@@ -110,8 +112,6 @@ from zoopt import Dimension, Objective, Parameter, ExpOpt
 def minimize_setcover_discrete():
     """
     Discrete optimization example of minimizing setcover problem.
-    
-    :return: unused return
     """
     problem = SetCover()
     dim = problem.dim  # the dim is prepared by the class
