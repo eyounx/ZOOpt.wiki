@@ -38,9 +38,9 @@ def sphere(solution):
 
 The objective function can also be a member function of a class, so that it can be much more complex than a singleton function. In this case, the function should satisfy the interface `def func(self, solution):`.
 
-### Define `Dimension` object `dim`, then use `f` and `dim` to construct a `Objective` object
+### Define `Dimension` object `dim`, then use `f` and `dim` to construct an `Objective` object
 
-A `Dimension` object `dim` and a objective function `f`  are necessary components to construct an `Objective` object, which is one of the two requisite parameters to call `Opt.min` function.
+A `Dimension` object `dim` and an objective function `f`  are necessary components to construct an `Objective` object, which is one of the two requisite parameters to call `Opt.min` function.
 
 `Dimension` class has an initial function looks like 
 
@@ -59,7 +59,7 @@ dim = Dimension(dim_size, [[-1, 1]] * dim_size, [True] * dim_size )
 
 It means that the dimension size is 100, the range of each dimension is [-1, 1] and is continuous.
 
-Then use `dim` and `f` to construct a Objective object. 
+Then use `dim` and `f` to construct an Objective object. 
 
 ```python
 objective = Objective(sphere, dim)
