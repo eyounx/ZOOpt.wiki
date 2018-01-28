@@ -2,7 +2,7 @@ Distributed ZOOpt is a distributed version of [ZOOpt](https://github.com/eyounx/
 
 Table of Content
 
-[Quick Start](https://github.com/eyounx/ZOOjl/wiki/Quick-Start)
+[Quick Start](https://github.com/eyounx/ZOOpt/wiki/Quick-Start-of-Distributed-ZOOpt)
 
 [A Generic Process to Use Distributed ZOOpt](https://github.com/eyounx/ZOOjl/wiki/A-Generic-Process-to-Use-ZOOjl)
 
