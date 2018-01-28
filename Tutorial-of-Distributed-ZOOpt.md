@@ -8,4 +8,4 @@ Table of Content
 
 [Commonly Used Parameter Setting](https://github.com/eyounx/ZOOpt/wiki/Commonly-Used-Parameter-Setting)
 
-[Use Distributed ZOOpt to Solve a Subset Selection Problem](https://github.com/eyounx/ZOOjl/wiki/Use-ZOOjl-to-Solve-a-Subset-Selection-Problem)
+[Use Distributed ZOOpt to Solve a Subset Selection Problem](https://github.com/eyounx/ZOOpt/wiki/Use-Distributed-ZOOpt-to-Solve-a-Subset-Selection-Problem)
