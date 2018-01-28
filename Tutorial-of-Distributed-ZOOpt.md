@@ -4,7 +4,7 @@ Table of Content
 
 [Quick Start](https://github.com/eyounx/ZOOpt/wiki/Quick-Start-of-Distributed-ZOOpt)
 
-[A Generic Process to Use Distributed ZOOpt](https://github.com/eyounx/ZOOjl/wiki/A-Generic-Process-to-Use-ZOOjl)
+[A Generic Process to Use Distributed ZOOpt](https://github.com/eyounx/ZOOpt/wiki/A-Generic-Process-to-Use-Distributed-ZOOpt)
 
 [Commonly Used Parameter Setting](https://github.com/eyounx/ZOOjl/wiki/Commonly-Used-Parameter-Setting)
 
