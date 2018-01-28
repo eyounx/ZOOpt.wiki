@@ -6,6 +6,6 @@ Table of Content
 
 [A Generic Process to Use Distributed ZOOpt](https://github.com/eyounx/ZOOpt/wiki/A-Generic-Process-to-Use-Distributed-ZOOpt)
 
-[Commonly Used Parameter Setting](https://github.com/eyounx/ZOOjl/wiki/Commonly-Used-Parameter-Setting)
+[Commonly Used Parameter Setting](https://github.com/eyounx/ZOOpt/wiki/Commonly-Used-Parameter-Setting)
 
 [Use Distributed ZOOpt to Solve a Subset Selection Problem](https://github.com/eyounx/ZOOjl/wiki/Use-ZOOjl-to-Solve-a-Subset-Selection-Problem)
