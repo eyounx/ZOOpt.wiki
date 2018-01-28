@@ -1,0 +1,11 @@
+Distributed ZOOpt is a distributed version of [ZOOpt](https://github.com/eyounx/ZOOpt) for **_zeroth-order optimization_**. This documentation intends to explain how to use Distributed ZOOpt to perform large-scale optimization through utilizing many cores/computers.
+
+Table of Content
+
+[Quick Start](https://github.com/eyounx/ZOOjl/wiki/Quick-Start)
+
+[A Generic Process to Use Distributed ZOOpt](https://github.com/eyounx/ZOOjl/wiki/A-Generic-Process-to-Use-ZOOjl)
+
+[Commonly Used Parameter Setting](https://github.com/eyounx/ZOOjl/wiki/Commonly-Used-Parameter-Setting)
+
+[Use Distributed ZOOpt to Solve a Subset Selection Problem](https://github.com/eyounx/ZOOjl/wiki/Use-ZOOjl-to-Solve-a-Subset-Selection-Problem)
