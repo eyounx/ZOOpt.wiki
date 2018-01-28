@@ -1,5 +1,3 @@
-# Quick Start
-
 Distributed ZOOpt is the distributed version of [ZOOpt](https://github.com/eyounx/ZOOpt). In order to improve the efficiency of handling distributed computing, we use Julia language to code the client end for its high efficiency and Python-like features ( [ZOOclient](https://github.com/eyounx/ZOOjl.jl) ). Meanwhile, the servers are still coded in Python ([ZOOsrv](https://github.com/eyounx/ZOOsrv)) . Therefore, users programs their objective function in Python as usual, and only need to change a few lines of the client Julia codes (just as easy to understand as Python). 
 
 Two  zeroth-order optimization methods are implemented in Distributed ZOOpt release 0.1, respectively are Asynchronous Sequential RACOS  (ASRacos) method and parallel pareto optimization for subset selection method (PPOSS, IJCAI'16)
