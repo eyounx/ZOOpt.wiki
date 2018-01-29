@@ -44,30 +44,37 @@ control_server.start(20000)
 ```
 
 where the parameter 20000 is the listening port of the control server. Then, run the codes as in command line
+
 ```
 python start_control_server.py
 ```
 
 #### Launch an evaluation server
+
 Write a start_evaluation_server.py, including the following codes [(Example code in ZOOsrv)](https://github.com/eyounx/ZOOsrv/blob/master/example/start_evaluation_server.py)
+
 ```python
-   from zoosrv import evaluation_server
-   evaluation_server.start("evaluation_server.cfg")
-   ```
+from zoosrv import evaluation_server
+evaluation_server.start("evaluation_server.cfg")
+```
+
 where evaluation_server.cfg is the configuration file. 
 
 Then, write the evaluation_server.cfg file including the following lines: [(Example code in ZOOsrv)](https://github.com/eyounx/ZOOsrv/blob/master/example/evaluation_server.cfg)
-   ```
-   [evaluation server]
-   shared fold = /path/to/project/ZOOsrv/example/objective_function/
-   control server ip:port = 127.0.0.1:20000
-   evaluation processes = 10
-   starting port = 60003
-   ending port = 60020
-   ```
+
+```
+[evaluation server]
+shared fold = /path/to/project/ZOOsrv/example/objective_function/
+control server ip:port = 127.0.0.1:20000
+evaluation processes = 10
+starting port = 60003
+ending port = 60020
+```
+
 where the shared fold is the fold storing the objective function files.
 
 Finally, launch the evaluation server in command line
+
 ```
 python start_evaluation_server.py
 ```
@@ -76,17 +83,21 @@ python start_evaluation_server.py
 
 We try to optimize the Ackley function. 
 
-#### Define the objective function in Python [(Example code in ZOOsrv)](https://github.com/eyounx/ZOOsrv/blob/master/example/objective_function/fx.py)
-    ```python
-    import numpy as np
-    def ackley(solution):
-        x = solution.get_x()
-        bias = 0.2
-        value = -20 * np.exp(-0.2 * np.sqrt(sum([(i - bias) * (i - bias) for i in x]) / len(x))) - \
-                np.exp(sum([np.cos(2.0*np.pi*(i-bias)) for i in x]) / len(x)) + 20.0 + np.e
-        return value	
-    ```
-   `shared fold` indicates the root directory  your julia client and evaluation servers work under. The objective function should be defined under this directory. `constrol server's ip_port` means the address of the control server. The last three lines state we want to start 10 evaluation processes by choosing 10 available ports from 60003 to 60020.
+#### Define the objective function in Python
+
+Write `fx.py` including the following codes [(Example code in ZOOsrv)](https://github.com/eyounx/ZOOsrv/blob/master/example/objective_function/fx.py)
+
+```python
+import numpy as np
+def ackley(solution):
+    x = solution.get_x()
+    bias = 0.2
+    value = -20 * np.exp(-0.2 * np.sqrt(sum([(i - bias) * (i - bias) for i in x]) / len(x))) - \
+            np.exp(sum([np.cos(2.0*np.pi*(i-bias)) for i in x]) / len(x)) + 20.0 + np.e
+    return value	
+```
+
+   where `shared fold` is the directory the `fx.py` stores, `constrol server ip:port` is the address of the control server, and the last three lines state we want to start 10 evaluation processes by choosing 10 available ports from 60003 to 60020.
 
 #### Write client code in Julia
 
@@ -124,9 +135,11 @@ plt[:savefig]("figure.png")
 ```
 
 Now, we can run the client file to perform the optimization
-    ```
-    $ ./julia -p 4 /absolute/path/to/your/file/client.jl
-    ```
+
+```
+$ ./julia -p 4 /absolute/path/to/your/file/client.jl
+```
+
 where `julia -p n` provides `n` processes for the client on the local machine. Generally it makes sense for  `n` to equal the number of CPU cores on the machine.
 
 For a few seconds, the optimization is done and we will get the result.
