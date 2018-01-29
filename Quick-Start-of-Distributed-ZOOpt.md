@@ -4,11 +4,11 @@ Two  zeroth-order optimization methods are implemented in Distributed ZOOpt rele
 
 ## Installation
 
-Distributed ZOOpt contains two parts:  [ZOOclient](https://github.com/eyounx/ZOOjl.jl) and [ZOOsrv](https://github.com/eyounx/ZOOsrv). Hence, to use it, users should install [ZOOclient](https://github.com/eyounx/ZOOjl.jl) and [ZOOsrv](https://github.com/eyounx/ZOOsrv) respectively.
+Distributed ZOOpt contains two parts:  [ZOOclient](https://github.com/eyounx/ZOOjl.jl) and [ZOOsrv](https://github.com/eyounx/ZOOsrv).
 
 ### Install ZOOclient
 
-If you have not done so already, [download and install Julia](http://julialang.org/downloads/) (Any version starting with 0.6 should be fine)
+The client only needs to be installed in the client node. The client is written in Julia scripts, if you have not done so already, [download and install Julia](http://julialang.org/downloads/) (Any version starting with 0.6 should be fine)
 
 To install ZOOclient, start Julia and run:
 
@@ -16,11 +16,11 @@ To install ZOOclient, start Julia and run:
 Pkg.add("ZOOclient")
 ```
 
-This will download ZOOclient and all of its dependencies.
+This will download ZOOclient support codes and all of its dependencies.
 
 ### Install ZOOsrv
 
-The easiest way to get ZOOsrv is to type `pip install zoosrv` in you terminal/command line.
+We have two type of servers, the control server and the evaluation server. Only one control server is needed in the network, and every computing node needs to run an evaluation server. The two servers are both in the ZOOsrv package. The easiest way to get ZOOsrv is to type `pip install zoosrv` in you terminal/command line.
 
 If you want to install ZOOsrv by source code, download [this project](https://github.com/eyounx/ZOOsrv) and sequentially run following commands in your terminal/command line.
 
@@ -29,13 +29,51 @@ $ python setup.py build
 $ python setup.py install
 ```
 
-## A Quick Example
+## An Example of Using Distributed ZOOpt in Single Machine
 
-We will demonstrate Distributed ZOOpt by using it to optimize Ackley function.
+### Launch the servers.
 
-Ackley function is a classical function with many local minima. In 2-dimension, it looks like (from wikipedia)
+The following server launching codes have been provided in 
+First, launch a control server. 
+Write a simple start_control_server.py, including the following codes
+    ```python
+    from zoosrv import control_server
 
-<table border=0><tr><td width="400px"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Ackley%27s_function.pdf/page1-400px-Ackley%27s_function.pdf.jpg"/></td></tr></table>
+    control_server.start(20000)
+    ```
+where the parameter 20000 is the listening port of the control server. Then, run the codes as in command line
+```
+python start_control_server.py
+```
+
+Second, launch an evaluation server.
+Write a start_evaluation_server.py, including the following codes
+```python
+   from zoosrv import evaluation_server
+
+   evaluation_server.start("evaluation_server.cfg")
+   ```
+where evaluation_server.cfg is the configuration file. 
+
+Then, write the evaluation_server.cfg file including the following lines:
+   ```
+   [evaluation server]
+   shared fold = /path/to/project/ZOOsrv/example/objective_function/
+   control server's ip_port = 127.0.0.1:20000
+   evaluation processes = 10
+   starting port = 60003
+   ending port = 60020
+   ```
+where the shared fold is the fold storing the objective function files.
+
+Finally, launch the evaluation server in command line
+```
+python start_evaluation_server.py
+```
+
+### Perform Optimization
+
+We try to optimize the Ackley function. 
 
 1. Define the Ackley function using Python for minimization.
 
@@ -49,32 +87,6 @@ Ackley function is a classical function with many local minima. In 2-dimension, 
         return value	
     ```
 
-2. Start the control server by providing a port.
-
-    ```python
-    from zoosrv import control_server
-
-    control_server.start(20000)
-    ```
-
-3. Start evaluation servers by providing a [configuration file](https://github.com/eyounx/ZOOsrv/blob/master/example/evaluation_server.cfg).
-
-   ```python
-   from zoosrv import evaluation_server
-
-   evaluation_server.start("evaluation_server.cfg")
-   ```
-
-   configuration file is listed as follows:
-
-   ```
-   [evaluation server]
-   shared fold = /path/to/project/ZOOsrv/example/objective_function/
-   control server's ip_port = 192.168.0.103:20000
-   evaluation processes = 10
-   starting port = 60003
-   ending port = 60020
-   ```
 
    `shared fold` indicates the root directory  your julia client and evaluation servers work under. The objective function should be defined under this directory. `constrol server's ip_port` means the address of the control server. The last three lines state we want to start 10 evaluation processes by choosing 10 available ports from 60003 to 60020.
 
@@ -110,13 +122,12 @@ Ackley function is a classical function with many local minima. In 2-dimension, 
     plt[:plot](history)
     plt[:savefig]("figure.png")
     ```
-    To run this file, type the following command
 
+Finally, run the client file to perform the optimization
     ```
     $ ./julia -p 4 /absolute/path/to/your/file/client.jl
     ```
-
-    Starting with `julia -p n` provides `n` worker processes on the local machine. Generally it makes sense for  `n` to equal the number of CPU cores on the machine.
+where `julia -p n` provides `n` processes for the client on the local machine. Generally it makes sense for  `n` to equal the number of CPU cores on the machine.
 
 For a few seconds, the optimization is done and we will get the result.
 
