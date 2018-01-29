@@ -52,7 +52,6 @@ python start_control_server.py
 Write a start_evaluation_server.py, including the following codes [(Example code in ZOOsrv)](https://github.com/eyounx/ZOOsrv/blob/master/example/start_evaluation_server.py)
 ```python
    from zoosrv import evaluation_server
-
    evaluation_server.start("evaluation_server.cfg")
    ```
 where evaluation_server.cfg is the configuration file. 
