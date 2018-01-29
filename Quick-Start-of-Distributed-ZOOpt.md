@@ -31,11 +31,12 @@ $ python setup.py install
 
 ## An Example of Using Distributed ZOOpt in Single Machine
 
-### Launch the servers.
+In this example, we only have one machine. Thus the client, control server, and evaluation server are all run in the machine.
 
-The following server launching codes have been provided in 
-First, launch a control server. 
-Write a simple start_control_server.py, including the following codes
+### Launch Servers
+
+#### Launch a control server
+Write a simple start_control_server.py, including the following codes [(Example code in ZOOsrv)](https://github.com/eyounx/ZOOsrv/blob/master/example/start_control_server.py)
     ```python
     from zoosrv import control_server
 
@@ -46,8 +47,8 @@ where the parameter 20000 is the listening port of the control server. Then, run
 python start_control_server.py
 ```
 
-Second, launch an evaluation server.
-Write a start_evaluation_server.py, including the following codes
+#### Launch an evaluation server.
+Write a start_evaluation_server.py, including the following codes [(Example code in ZOOsrv)](https://github.com/eyounx/ZOOsrv/blob/master/example/start_evaluation_server.py)
 ```python
    from zoosrv import evaluation_server
 
@@ -55,7 +56,7 @@ Write a start_evaluation_server.py, including the following codes
    ```
 where evaluation_server.cfg is the configuration file. 
 
-Then, write the evaluation_server.cfg file including the following lines:
+Then, write the evaluation_server.cfg file including the following lines: [(Example code in ZOOsrv)](https://github.com/eyounx/ZOOsrv/blob/master/example/evaluation_server.cfg)
    ```
    [evaluation server]
    shared fold = /path/to/project/ZOOsrv/example/objective_function/
@@ -75,8 +76,7 @@ python start_evaluation_server.py
 
 We try to optimize the Ackley function. 
 
-1. Define the Ackley function using Python for minimization.
-
+#### Define the objective function in Python [(Example code in ZOOsrv)](https://github.com/eyounx/ZOOsrv/blob/master/example/objective_function/fx.py)
     ```python
     import numpy as np
     def ackley(solution):
@@ -86,12 +86,10 @@ We try to optimize the Ackley function.
                 np.exp(sum([np.cos(2.0*np.pi*(i-bias)) for i in x]) / len(x)) + 20.0 + np.e
         return value	
     ```
-
-
    `shared fold` indicates the root directory  your julia client and evaluation servers work under. The objective function should be defined under this directory. `constrol server's ip_port` means the address of the control server. The last three lines state we want to start 10 evaluation processes by choosing 10 available ports from 60003 to 60020.
 
-4.  Write client code using Julia language and run [this file](https://github.com/eyounx/ZOOjl.jl/blob/master/example/client.jl).
-    > client.jl
+#### Write client code in Julia
+    Write `client.jl` including the following codes [(Example code in ZOOsrv)](https://github.com/eyounx/ZOOjl.jl/blob/master/example/client.jl).
     ```julia
     using ZOOclient
     using PyPlot
@@ -123,7 +121,7 @@ We try to optimize the Ackley function.
     plt[:savefig]("figure.png")
     ```
 
-Finally, run the client file to perform the optimization
+Now, we can run the client file to perform the optimization
     ```
     $ ./julia -p 4 /absolute/path/to/your/file/client.jl
     ```
