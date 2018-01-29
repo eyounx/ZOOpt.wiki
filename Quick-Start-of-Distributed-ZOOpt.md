@@ -37,18 +37,20 @@ In this example, we only have one machine. Thus the client, control server, and 
 
 #### Launch a control server
 Write a simple start_control_server.py, including the following codes [(Example code in ZOOsrv)](https://github.com/eyounx/ZOOsrv/blob/master/example/start_control_server.py)
+
     ```python
 
     from zoosrv import control_server
 
     control_server.start(20000)
     ```
+
 where the parameter 20000 is the listening port of the control server. Then, run the codes as in command line
 ```
 python start_control_server.py
 ```
 
-#### Launch an evaluation server.
+#### Launch an evaluation server
 Write a start_evaluation_server.py, including the following codes [(Example code in ZOOsrv)](https://github.com/eyounx/ZOOsrv/blob/master/example/start_evaluation_server.py)
 ```python
    from zoosrv import evaluation_server
