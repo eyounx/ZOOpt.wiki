@@ -4,6 +4,8 @@ Table of Content
 
 [Quick Start](https://github.com/eyounx/ZOOpt/wiki/Quick-Start-of-Distributed-ZOOpt)
 
+[An Example of Using Distributed ZOOpt in Clusters]()
+
 [A Generic Process to Use Distributed ZOOpt](https://github.com/eyounx/ZOOpt/wiki/A-Generic-Process-to-Use-Distributed-ZOOpt)
 
 [Commonly Used Parameter Setting](https://github.com/eyounx/ZOOpt/wiki/Commonly-Used-Parameter-Setting)
