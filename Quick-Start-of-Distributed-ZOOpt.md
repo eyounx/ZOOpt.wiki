@@ -71,7 +71,7 @@ starting port = 60003
 ending port = 60020
 ```
 
-where the shared fold is the fold storing the objective function files.
+where `shared fold` is the fold storing the objective function files. `control server ip_port` is the address of the control server, and the last three lines state we want to start 10 evaluation processes by choosing 10 available ports from 60003 to 60020.
 
 Finally, launch the evaluation server in command line
 
@@ -96,8 +96,7 @@ def ackley(solution):
             np.exp(sum([np.cos(2.0*np.pi*(i-bias)) for i in x]) / len(x)) + 20.0 + np.e
     return value	
 ```
-
-   where `shared fold` is the directory the `fx.py` stores, `constrol server ip:port` is the address of the control server, and the last three lines state we want to start 10 evaluation processes by choosing 10 available ports from 60003 to 60020.
+   where `shared fold` is the directory the `fx.py` stores.
 
 #### Write client code in Julia
 
@@ -121,7 +120,8 @@ obj = Objective(mydim)
 # control_server_ip_port: the ip:port of the control server
 # objective_file: objective funtion is defined in this file
 # func: name of the objective function
-par = Parameter(budget=10000, evaluation_server_num=10, control_server_ip_port="127.0.0.1:20000",      objective_file="fx.py", func="ackley")
+par = Parameter(budget=10000, evaluation_server_num=10, control_server_ip_port="127.0.0.1:20000", 
+    objective_file="fx.py", func="ackley")
 
 # perform optimization
 sol = zoo_min(obj, par)
@@ -146,6 +146,9 @@ For a few seconds, the optimization is done and we will get the result.
 
 <table border=0><tr><td width="700px"><img src="https://github.com/eyounx/ZOOjl.jl/blob/master/img/result.png"/></td></tr></table>
 
+Visualized optimization progress looks like:
+
+<table border=0><tr><td width="400px"><img src="https://github.com/eyounx/ZOOjl.jl/blob/master/img/figure.png"/></td></tr></table>
 
 
 ​			
