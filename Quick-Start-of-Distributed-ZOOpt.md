@@ -146,14 +146,7 @@ For a few seconds, the optimization is done and we will get the result.
 
 <table border=0><tr><td width="700px"><img src="https://github.com/eyounx/ZOOjl.jl/blob/master/img/result.png"/></td></tr></table>
 
-Visualized optimization progress looks like:
 
-<table border=0><tr><td width="400px"><img src="https://github.com/eyounx/ZOOjl.jl/blob/master/img/figure.png"/></td></tr></table>
-
-## Release 0.1
-
-- Include the asynchronous version of the general optimization method Sequential RACOS (AAAI'17)
-- Include the Parallel Pareto Optimization for Subset Selection  method (PPOSS, IJCAI'16)
 
 ​			
 ​		
