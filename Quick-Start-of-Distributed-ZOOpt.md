@@ -89,7 +89,8 @@ We try to optimize the Ackley function.
    `shared fold` indicates the root directory  your julia client and evaluation servers work under. The objective function should be defined under this directory. `constrol server's ip_port` means the address of the control server. The last three lines state we want to start 10 evaluation processes by choosing 10 available ports from 60003 to 60020.
 
 #### Write client code in Julia
-    Write `client.jl` including the following codes [(Example code in ZOOsrv)](https://github.com/eyounx/ZOOjl.jl/blob/master/example/client.jl)
+
+Write `client.jl` including the following codes [(Example code in ZOOsrv)](https://github.com/eyounx/ZOOjl.jl/blob/master/example/client.jl)
 
 ```julia
     using ZOOclient
