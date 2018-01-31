@@ -41,7 +41,7 @@ starting port = 60003
 ending port = 60020
 ```
 
-where `shared fold` is the fold storing the objective function files. `control server ip_port` is the address of the control server, and the last three lines state we want to start 10 evaluation processes by choosing 10 available ports from 60003 to 60020. Notice that users can write different configuration file for different machines. 
+where `shared fold` is the fold storing the objective function files. `control server ip_port` is the address of the control server, and the last three lines state we want to start 10 evaluation processes by choosing 10 available ports from 60003 to 60020. Notice that users can write different configuration files for different machines. 
 
 Then, upload start_evaluation_server.py, evaluation_server.cfg and the directory including objective function file (defined in the next part) to M3 and M4.
 
