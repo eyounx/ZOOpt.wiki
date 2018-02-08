@@ -49,7 +49,7 @@ configuration file is listed as follows:
 ```
 [evaluation server]
 shared fold = /path/to/project/ZOOsrv/example/objective_function/
-control server's ip_port = 192.168.0.103:20000
+control server ip_port = 192.168.0.103:20000
 evaluation processes = 10
 starting port = 60003
 ending port = 60020
