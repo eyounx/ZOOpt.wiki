@@ -35,7 +35,7 @@ Then, write the evaluation_server.cfg file including the following lines: [(Exam
 ```
 [evaluation server]
 shared fold = /path/to/project/ZOOsrv/example/objective_function/
-control server ip:port = 192.168.0.103:20000
+control server ip_port = 192.168.0.103:20000
 evaluation processes = 10
 starting port = 60003
 ending port = 60020
