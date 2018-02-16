@@ -4,7 +4,9 @@ Table of Content
 
 [Quick Start](https://github.com/eyounx/ZOOpt/wiki/Quick-Start-of-Distributed-ZOOpt)
 
-[An Example of Using Distributed ZOOpt in Clusters](https://github.com/eyounx/ZOOpt/wiki/An-Example-of-Using-Distributed-ZOOpt-in-Clusters)
+[An Example of Using Distributed ZOOpt in Multiple Machines](https://github.com/eyounx/ZOOpt/wiki/An-Example-of-Using-Distributed-ZOOpt-in-Multiple-Machines)
+
+[An Example of Using Distributed ZOOpt in Large Cluster](https://github.com/eyounx/ZOOpt/wiki/An-Example-of-Using-Distributed-ZOOpt-in-Large-Cluster)
 
 [A Generic Process to Use Distributed ZOOpt](https://github.com/eyounx/ZOOpt/wiki/A-Generic-Process-to-Use-Distributed-ZOOpt)
 
