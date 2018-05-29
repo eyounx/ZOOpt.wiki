@@ -62,10 +62,10 @@ $ ./julia -p 4 /path/to/your/directory/subsetsel_clinet.jl
 
 For a few seconds, the optimization is done and we will get the result.
 
-<table border=0><tr><td width="700px"><img src="https://github.com/eyounx/ZOOjl/blob/master/img/sparse_mse_result.png"/></td></tr></table>
+<table border=0><tr><td width="700px"><img src="https://github.com/eyounx/ZOOclient.jl/blob/master/img/sparse_mse_result.png"/></td></tr></table>
 
 Visualized optimization progress looks like:
 
-<table border=0><tr><td width="400px"><img src="https://github.com/eyounx/ZOOjl/blob/master/img/sparse_mse.png"/></td></tr></table>
+<table border=0><tr><td width="400px"><img src="https://github.com/eyounx/ZOOclient.jl/blob/master/img/sparse_mse.png"/></td></tr></table>
 
 ​	
