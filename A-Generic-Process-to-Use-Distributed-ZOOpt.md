@@ -142,4 +142,4 @@ ending port = 60020
 
    The control server process can interact with users. The evaluation processes should be shut down by the control server. Otherwise, later tasks will receive the ip:ports of invalid evaluation processes. A simple example to shut down servers is listed here.
 
-   <table border=0><tr><td width="700px"><img src="https://github.com/eyounx/ZOOjl/blob/master/img/control_server.png"/></td></tr></table>
+   <table border=0><tr><td width="700px"><img src="https://github.com/eyounx/ZOOclient.jl/blob/master/img/control_server.png"/></td></tr></table>
