@@ -117,8 +117,8 @@ where `julia -p n` provides `n` processes for the client on the local machine. G
 
 For a few seconds, the optimization is done and we will get the result.
 
-<table border=0><tr><td width="700px"><img src="https://github.com/eyounx/ZOOjl.jl/blob/master/img/result.png"/></td></tr></table>
+<table border=0><tr><td width="700px"><img src="https://github.com/eyounx/ZOOclient.jl/blob/master/img/result.png"/></td></tr></table>
 
 Visualized optimization progress looks like:
 
-<table border=0><tr><td width="400px"><img src="https://github.com/eyounx/ZOOjl.jl/blob/master/img/figure.png"/></td></tr></table>
+<table border=0><tr><td width="400px"><img src="https://github.com/eyounx/ZOOclient.jl/blob/master/img/figure.png"/></td></tr></table>
